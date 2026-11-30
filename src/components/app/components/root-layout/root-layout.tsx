@@ -2,12 +2,12 @@ import classNames from 'classnames';
 import { type ReactElement, useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { AppRoute } from '../../../../enums/app-route';
+import { useAppDispatch } from '../../../../hooks/use-app-dispatch';
 import { useAppSelector } from '../../../../hooks/use-app-selector';
+import { fetchFavorites, fetchOffers } from '../../../../store/actions';
+import { getIsAuthorized } from '../../../../store/selectors';
 import { isAppRoute } from '../../../../utils/is-app-route';
 import Header from './components/header/header';
-import { useAppDispatch } from '../../../../hooks/use-app-dispatch';
-import { getIsAuthorized } from '../../../../store/selectors';
-import { fetchFavorites, fetchOffers } from '../../../../store/actions';
 
 function RootLayout(): ReactElement {
   const { pathname } = useLocation();
