@@ -2,10 +2,10 @@ import type { ReactElement } from 'react';
 import { Link } from 'react-router-dom';
 import { AppRoute } from '../../../../enums/app-route';
 import type { CityName } from '../../../../enums/city-name';
+import { useAppDispatch } from '../../../../hooks/use-app-dispatch';
+import { setCurrentCity } from '../../../../store/actions';
 import type { OfferPreview } from '../../../../types/offer-preview';
 import OfferCard from '../../../../components/offer-card/offer-card';
-import { useDispatch } from 'react-redux';
-import { setCurrentCity } from '../../../../store/actions';
 
 type FavoritesPageLocationItemProps = {
   cityName: CityName;
@@ -16,7 +16,7 @@ function FavoritesPageLocationItem({
   cityName,
   offers
 }: FavoritesPageLocationItemProps): ReactElement {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const handleLocationClick = (): void => {
     dispatch(setCurrentCity(cityName));
