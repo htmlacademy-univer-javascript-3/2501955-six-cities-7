@@ -1,12 +1,11 @@
 import classNames from 'classnames';
-import type { ReactElement } from 'react';
+import { type ReactElement, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Navigate, useParams } from 'react-router-dom';
-import { OFFERS } from '../../mocks/offers';
-import { OFFER_PREVIEWS } from '../../mocks/offer-previews';
-import { OFFER_REVIEWS } from '../../mocks/offer-reviews';
-import { AppRoute } from '../../enums/app-route';
-import { AuthorizationStatus } from '../../enums/authorization-status';
+import { useParams } from 'react-router-dom';
+import { useAppDispatch } from '../../hooks/use-app-dispatch';
+import { useAppSelector } from '../../hooks/use-app-selector';
+import { dropCurrentOffer, fetchCurrentOffer, fetchNearOffers, fetchReviews } from '../../store/actions';
+import { getIsAuthorized } from '../../store/selectors';
 import type { Offer } from '../../types/offer';
 import type { OfferPreview } from '../../types/offer-preview';
 import type { OfferReview } from '../../types/offer-review';
@@ -19,22 +18,29 @@ import OfferCard from '../../components/offer-card/offer-card';
 import OfferPageReviewForm from './components/offer-page-review-form/offer-page-review-form';
 import OfferPageReview from './components/offer-page-review/offer-page-review';
 
-type OfferPageProps = {
-  authorizationStatus: AuthorizationStatus;
-};
-
-function OfferPage({ authorizationStatus }: OfferPageProps): ReactElement {
+function OfferPage(): ReactElement {
   const { id } = useParams();
-  const offer: Offer | undefined = OFFERS.find((item) => item.id === id);
-  if (!offer) {
-    return <Navigate to={AppRoute.NotFound} replace />;
-  }
+  const dispatch = useAppDispatch();
 
-  const isAuthorized: boolean = authorizationStatus === AuthorizationStatus.Auth;
-  const reviews: OfferReview[] = OFFER_REVIEWS;
-  const nearOffers: OfferPreview[] = OFFER_PREVIEWS
-    .filter((item) => item.city.name === offer.city.name && item.id !== offer.id)
-    .slice(0, 3);
+  useEffect(() => {
+    if (!id) {
+      return;
+    }
+
+    dispatch(fetchCurrentOffer(id));
+    dispatch(fetchNearOffers(id));
+    dispatch(fetchReviews(id));
+
+    return () => {
+      dispatch(dropCurrentOffer());
+    };
+  }, [id, dispatch]);
+
+  const isAuthorized: boolean = useAppSelector(getIsAuthorized);
+  // уберу бэнг-оператор после реализации middleware, которая будет отлавливать 404
+  const offer: Offer = useAppSelector((state) => state.currentOffer)!;
+  const nearOffers: OfferPreview[] = useAppSelector((state) => state.nearOffers);
+  const reviews: OfferReview[] = useAppSelector((state) => state.reviews);
 
   return (
     <>
@@ -67,7 +73,6 @@ function OfferPage({ authorizationStatus }: OfferPageProps): ReactElement {
               <div className="offer__name-wrapper">
                 <h1 className="offer__name">{offer.title}</h1>
                 <OfferBookmarksButton
-                  authorizationStatus={authorizationStatus}
                   isActive={offer.isFavorite}
                   isFullSize
                 />
@@ -168,7 +173,6 @@ function OfferPage({ authorizationStatus }: OfferPageProps): ReactElement {
                 <OfferCard
                   key={nearOffer.id}
                   offer={nearOffer}
-                  authorizationStatus={authorizationStatus}
                   layoutVariant='near-places'
                 />
               ))}

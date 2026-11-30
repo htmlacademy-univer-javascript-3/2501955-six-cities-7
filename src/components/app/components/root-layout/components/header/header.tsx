@@ -1,23 +1,22 @@
 import type { ReactElement } from 'react';
 import { Link } from 'react-router-dom';
 import { AppRoute } from '../../../../../../enums/app-route';
-import { AuthorizationStatus } from '../../../../../../enums/authorization-status';
+import { useAppSelector } from '../../../../../../hooks/use-app-selector';
+import { getIsAuthorized } from '../../../../../../store/selectors';
 import Logo from '../../../../../logo/logo';
 
 type HeaderProps = {
-  authorizationStatus: AuthorizationStatus;
   favoritesCount: number;
   isMainPage: boolean;
   isLoginPage: boolean;
 };
 
 function Header({
-  authorizationStatus,
   favoritesCount,
   isMainPage,
   isLoginPage,
 }: HeaderProps): ReactElement {
-  const isAuthorized: boolean = authorizationStatus === AuthorizationStatus.Auth;
+  const isAuthorized: boolean = useAppSelector(getIsAuthorized);
 
   const userInfo: ReactElement = isAuthorized ? (
     <>

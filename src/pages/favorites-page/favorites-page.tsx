@@ -1,8 +1,8 @@
 import classNames from 'classnames';
 import type { ReactElement } from 'react';
 import { Helmet } from 'react-helmet-async';
-import type { AuthorizationStatus } from '../../enums/authorization-status';
 import type { CityName } from '../../enums/city-name';
+import { useAppSelector } from '../../hooks/use-app-selector';
 import type { OfferPreview } from '../../types/offer-preview';
 import Logo from '../../components/logo/logo';
 import FavoritesPageEmptyState from './components/favorites-page-empty-state.tsx/favorites-page-empty-state';
@@ -10,26 +10,21 @@ import FavoritesPageLocationItem from './components/favorites-page-location-item
 
 type OffersByCity = Partial<Record<CityName, OfferPreview[]>>;
 
-type FavoritesPageProps = {
-  authorizationStatus: AuthorizationStatus;
-  offers: OfferPreview[];
-};
+const getOffersByCity = (offers: OfferPreview[]): OffersByCity => offers.reduce<OffersByCity>(
+  (result, offer) => {
+    const cityName: CityName = offer.city.name;
+    (result[cityName] ??= []).push(offer);
 
-function FavoritesPage({
-  authorizationStatus,
-  offers,
-}: FavoritesPageProps): ReactElement {
+    return result;
+  },
+  {}
+);
+
+function FavoritesPage(): ReactElement {
+  const offers: OfferPreview[] = useAppSelector((state) => state.favorites);
+
+  const offersByCity: OffersByCity = getOffersByCity(offers);
   const isEmpty: boolean = !offers.length;
-  const offersByCity: OffersByCity = offers.reduce<OffersByCity>(
-    (result, offer) => {
-      const cityName: CityName = offer.city.name;
-
-      (result[cityName] ??= []).push(offer);
-
-      return result;
-    },
-    {},
-  );
 
   return (
     <>
@@ -52,7 +47,6 @@ function FavoritesPage({
                 {Object.entries(offersByCity).map(([cityName, cityOffers]) => (
                   <FavoritesPageLocationItem
                     key={cityName}
-                    authorizationStatus={authorizationStatus}
                     cityName={cityName as CityName}
                     offers={cityOffers}
                   />

@@ -1,7 +1,6 @@
 import type { ReactElement } from 'react';
 import { Link } from 'react-router-dom';
 import { AppRoute } from '../../enums/app-route';
-import type { AuthorizationStatus } from '../../enums/authorization-status';
 import type { OfferPreview } from '../../types/offer-preview';
 import { capitalize } from '../../utils/capitalize';
 import { OFFER_CARD_LAYOUT_VARIANTS } from './constants/offer-card-layout-variants';
@@ -11,7 +10,6 @@ import OfferRatingStars from '../offer-rating-stars/offer-rating-stars';
 import OfferBookmarksButton from '../offer-bookmarks-button/offer-bookmarks-button';
 
 type OfferCardProps = {
-  authorizationStatus: AuthorizationStatus;
   offer: Omit<OfferPreview, 'city' | 'location'>;
   layoutVariant?: OfferCardLayoutVariantType;
   onMouseEnter?: () => void;
@@ -19,7 +17,6 @@ type OfferCardProps = {
 };
 
 function OfferCard({
-  authorizationStatus,
   offer,
   layoutVariant = 'cities',
   onMouseEnter,
@@ -67,10 +64,7 @@ function OfferCard({
             <b className="place-card__price-value">&euro;{price}</b>
             <span className="place-card__price-text">&#47;&nbsp;night</span>
           </div>
-          <OfferBookmarksButton
-            authorizationStatus={authorizationStatus}
-            isActive={isFavorite}
-          />
+          <OfferBookmarksButton isActive={isFavorite} />
         </div>
         <div className="place-card__rating rating">
           <OfferRatingStars rating={rating} />

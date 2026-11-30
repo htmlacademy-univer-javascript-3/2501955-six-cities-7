@@ -2,21 +2,14 @@ import classNames from 'classnames';
 import type { ReactElement } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { AppRoute } from '../../../../enums/app-route';
-import type { AuthorizationStatus } from '../../../../enums/authorization-status';
+import { useAppSelector } from '../../../../hooks/use-app-selector';
 import { isAppRoute } from '../../../../utils/is-app-route';
 import Header from './components/header/header';
 
-type RootLayoutProps = {
-  authorizationStatus: AuthorizationStatus;
-  favoritesCount: number;
-};
-
-function RootLayout({
-  authorizationStatus,
-  favoritesCount,
-}: RootLayoutProps): ReactElement {
+function RootLayout(): ReactElement {
   const { pathname } = useLocation();
   const route: AppRoute | null = isAppRoute(pathname) ? pathname : null;
+  const favoritesCount: number = useAppSelector((state) => state.favorites.length);
 
   const isMainPage: boolean = route === AppRoute.Root;
   const isLoginPage: boolean = route === AppRoute.Login;
@@ -31,7 +24,6 @@ function RootLayout({
       })}
     >
       <Header
-        authorizationStatus={authorizationStatus}
         favoritesCount={favoritesCount}
         isMainPage={isMainPage}
         isLoginPage={isLoginPage}
