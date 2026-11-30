@@ -37,10 +37,15 @@ function OfferPage(): ReactElement {
   }, [id, dispatch]);
 
   const isAuthorized: boolean = useAppSelector(getIsAuthorized);
-  // уберу бэнг-оператор после реализации middleware, которая будет отлавливать 404
-  const offer: Offer = useAppSelector((state) => state.currentOffer)!;
+  const offer: Offer | null = useAppSelector((state) => state.currentOffer);
   const nearOffers: OfferPreview[] = useAppSelector((state) => state.nearOffers);
   const reviews: OfferReview[] = useAppSelector((state) => state.reviews);
+  if (!offer) {
+    // верну обработку 404 позже, как добавлю запросы на сервер
+    return (
+      <div>Loading...</div>
+    );
+  }
 
   return (
     <>
