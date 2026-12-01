@@ -1,5 +1,4 @@
 import { type ReactElement, useMemo, useState } from 'react';
-import type { AuthorizationStatus } from '../../../../enums/authorization-status';
 import type { CityName } from '../../../../enums/city-name';
 import type { OfferPreview } from '../../../../types/offer-preview';
 import { addPluralEnding } from '../../../../utils/add-plural-ending';
@@ -8,14 +7,12 @@ import OfferCard from '../../../../components/offer-card/offer-card';
 import OffersListSort from './components/offers-list-sort/offers-list-sort';
 
 type MainPageOffersListProps = {
-  authorizationStatus: AuthorizationStatus;
   offers: OfferPreview[];
   offersCityName: CityName;
   onOfferHover: (offerId: string | null) => void;
 };
 
 function MainPageOffersList({
-  authorizationStatus,
   offers,
   offersCityName,
   onOfferHover,
@@ -54,7 +51,6 @@ function MainPageOffersList({
       <div className="cities__places-list places__list tabs__content">
         {sortedOffers.map((offer) => (
           <OfferCard
-            authorizationStatus={authorizationStatus}
             key={offer.id}
             offer={offer}
             onMouseEnter={() => onOfferHover(offer.id)}

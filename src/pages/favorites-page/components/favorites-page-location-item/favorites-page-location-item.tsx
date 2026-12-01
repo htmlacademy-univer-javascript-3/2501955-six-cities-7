@@ -1,19 +1,16 @@
 import type { ReactElement } from 'react';
 import { Link } from 'react-router-dom';
 import { AppRoute } from '../../../../enums/app-route';
-import type { AuthorizationStatus } from '../../../../enums/authorization-status';
 import type { CityName } from '../../../../enums/city-name';
 import type { OfferPreview } from '../../../../types/offer-preview';
 import OfferCard from '../../../../components/offer-card/offer-card';
 
 type FavoritesPageLocationItemProps = {
-  authorizationStatus: AuthorizationStatus;
   cityName: CityName;
   offers: OfferPreview[];
 };
 
 function FavoritesPageLocationItem({
-  authorizationStatus,
   cityName,
   offers
 }: FavoritesPageLocationItemProps): ReactElement {
@@ -33,7 +30,6 @@ function FavoritesPageLocationItem({
         {offers.map((offer) => (
           <OfferCard
             key={offer.id}
-            authorizationStatus={authorizationStatus}
             offer={offer}
             layoutVariant='favorites'
           />

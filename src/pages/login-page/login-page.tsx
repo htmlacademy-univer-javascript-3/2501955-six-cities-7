@@ -3,10 +3,17 @@ import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { AppRoute } from '../../enums/app-route';
 import type { CityName } from '../../enums/city-name';
+import { useAppDispatch } from '../../hooks/use-app-dispatch';
+import { setCurrentCity } from '../../store/actions';
 import { getRandomCity } from './utils/get-random-city';
 
 function LoginPage(): ReactElement {
   const [city] = useState<CityName>(() => getRandomCity());
+  const dispatch = useAppDispatch();
+
+  const handleCityChange = (): void => {
+    dispatch(setCurrentCity(city));
+  };
 
   return (
     <>
@@ -51,7 +58,8 @@ function LoginPage(): ReactElement {
             <div className="locations__item">
               <Link
                 className="locations__item-link"
-                to={`${AppRoute.Root}?city=${encodeURIComponent(city)}`}
+                to={AppRoute.Root}
+                onClick={handleCityChange}
               >
                 <span>{city}</span>
               </Link>

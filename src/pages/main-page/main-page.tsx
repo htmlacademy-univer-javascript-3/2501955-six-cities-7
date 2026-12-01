@@ -1,43 +1,31 @@
 import classNames from 'classnames';
 import { useState, type ReactElement } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { useSearchParams } from 'react-router-dom';
-import type { AuthorizationStatus } from '../../enums/authorization-status';
 import type { CityName } from '../../enums/city-name';
+import { useAppDispatch } from '../../hooks/use-app-dispatch';
+import { useAppSelector } from '../../hooks/use-app-selector';
 import type { OfferLocation } from '../../types/offer-location';
 import type { OfferPreview } from '../../types/offer-preview';
-import { getCityName } from './utils/get-city-name';
+import { getCurrentCityOfferPreviews } from '../../store/selectors';
 import Map from '../../components/map/map';
 import MainPageEmptyState from './components/main-page-empty-state/main-page-empty-state';
 import MainPageOffersList from './components/main-page-offers-list/main-page-offers-list';
 import MainPageTabs from './components/main-page-tabs/main-page-tabs';
+import { setCurrentCity } from '../../store/actions';
 
-type MainPageProps = {
-  authorizationStatus: AuthorizationStatus;
-  offers: OfferPreview[];
-};
 
-function MainPage({
-  authorizationStatus,
-  offers,
-}: MainPageProps): ReactElement {
-  const [searchParams, setSearchParams] = useSearchParams();
+function MainPage(): ReactElement {
   const [hoveredOfferId, setHoveredOfferId] = useState<string | null>(null);
+  const dispatch = useAppDispatch();
 
-  const activeTab: CityName = getCityName(searchParams.get('city'));
-  const activeTabOffers: OfferPreview[] = offers.filter(
-    (offer) => offer.city.name === activeTab,
-  );
+  const activeTab: CityName = useAppSelector((state) => state.currentCity);
+  const activeTabOffers: OfferPreview[] = useAppSelector(getCurrentCityOfferPreviews);
   const activeTabLocation: OfferLocation | undefined = activeTabOffers[0]?.city.location;
   const isEmpty: boolean = !activeTabOffers.length;
 
   const handleTabChange = (cityName: CityName): void => {
-    setSearchParams((currentSearchParams) => {
-      const nextSearchParams = new URLSearchParams(currentSearchParams);
-      nextSearchParams.set('city', cityName);
-
-      return nextSearchParams;
-    });
+    setHoveredOfferId(null);
+    dispatch(setCurrentCity(cityName));
   };
 
   return (
@@ -66,7 +54,6 @@ function MainPage({
               <MainPageEmptyState currentCity={activeTab} />
             ) : (
               <MainPageOffersList
-                authorizationStatus={authorizationStatus}
                 offers={activeTabOffers}
                 offersCityName={activeTab}
                 onOfferHover={setHoveredOfferId}
