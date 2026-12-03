@@ -1,60 +1,112 @@
 import { createReducer } from '@reduxjs/toolkit';
 import { AuthorizationStatus } from '../enums/authorization-status';
 import { CityName } from '../enums/city-name';
-import { OFFERS } from '../mocks/offers';
-import { OFFER_PREVIEWS } from '../mocks/offer-previews';
-import { OFFER_REVIEWS } from '../mocks/offer-reviews';
-import type { AppState } from '../types/app-state';
+import { RequestStatus } from '../enums/request-status';
+import type { OfferPreview } from '../types/offer-preview';
+import type { OfferRequest } from '../types/offer-request';
+import type { OffersRequest } from '../types/offers-request';
 import {
   dropCurrentOffer,
-  fetchCurrentOffer,
-  fetchFavorites,
-  fetchNearOffers,
-  fetchOffers,
-  fetchReviews,
+  loadCurrentOffer,
+  loadNearOffers,
+  loadOffers,
+  loadReviews,
   setAuthorizationStatus,
   setCurrentCity,
 } from './actions';
+import { fetchCurrentOffer, fetchNearOffers, fetchOffers, fetchReviews } from './api-actions';
 
-const initialState: AppState = {
+type InitialState = {
+  authorizationStatus: AuthorizationStatus;
+  currentCity: CityName;
+  favorites: OfferPreview[];
+  offersRequest: OffersRequest;
+  currentOfferRequest: OfferRequest | null;
+};
+
+const initialState: InitialState = {
   authorizationStatus: AuthorizationStatus.NoAuth,
   currentCity: CityName.Paris,
   favorites: [],
-  offers: [],
-  currentOffer: null,
-  nearOffers: [],
-  reviews: [],
+  offersRequest: {
+    offers: [],
+    status: RequestStatus.Idle,
+  },
+  currentOfferRequest: null,
 };
 
-export const reducer = createReducer<AppState>(initialState, (builder) => {
+export const reducer = createReducer(initialState, (builder) => {
   builder
-    .addCase(setAuthorizationStatus, (state, action) => {
-      state.authorizationStatus = action.payload;
-    })
     .addCase(setCurrentCity, (state, action) => {
       state.currentCity = action.payload;
     })
-    .addCase(fetchFavorites, (state) => {
-      state.favorites = OFFER_PREVIEWS.filter((offer) => offer.isFavorite);
+    .addCase(fetchOffers.pending, (state) => {
+      state.offersRequest.status = RequestStatus.Pending;
     })
-    .addCase(fetchOffers, (state) => {
-      state.offers = OFFER_PREVIEWS;
+    .addCase(loadOffers, (state, action) => {
+      state.offersRequest.offers = action.payload;
+      state.offersRequest.status = RequestStatus.Succeeded;
     })
-    .addCase(fetchCurrentOffer, (state, action) => {
-      state.currentOffer =
-        OFFERS.find((offer) => offer.id === action.payload) ?? null;
+    .addCase(fetchOffers.rejected, (state) => {
+      state.offersRequest.status = RequestStatus.Failed;
     })
-    .addCase(dropCurrentOffer, (state) => {
-      state.currentOffer = null;
-      state.nearOffers = [];
-      state.reviews = [];
+    .addCase(fetchCurrentOffer.pending, (state, action) => {
+      state.currentOfferRequest = {
+        offerId: action.meta.arg,
+        requestId: action.meta.requestId,
+        status: RequestStatus.Pending,
+        offer: null,
+        nearOffers: [],
+        nearOffersStatus: RequestStatus.Pending,
+        reviews: [],
+        reviewsStatus: RequestStatus.Pending,
+      };
     })
-    .addCase(fetchNearOffers, (state, action) => {
-      state.nearOffers = OFFER_PREVIEWS.filter(
-        (offer) => offer.id !== action.payload,
-      ).slice(0, 3);
+    .addCase(loadCurrentOffer, (state, action) => {
+      const request = state.currentOfferRequest;
+      if (request?.requestId === action.payload.offerRequestId) {
+        request.offer = action.payload.offer;
+        request.status = RequestStatus.Succeeded;
+      }
     })
-    .addCase(fetchReviews, (state) => {
-      state.reviews = OFFER_REVIEWS;
+    .addCase(fetchCurrentOffer.rejected, (state, action) => {
+      const request = state.currentOfferRequest;
+      if (request?.requestId === action.meta.requestId) {
+        request.status = RequestStatus.Failed;
+      }
+    })
+    .addCase(loadNearOffers, (state, action) => {
+      const request = state.currentOfferRequest;
+      if (request?.requestId === action.payload.offerRequestId) {
+        request.nearOffers = action.payload.nearOffers;
+        request.nearOffersStatus = RequestStatus.Succeeded;
+      }
+    })
+    .addCase(fetchNearOffers.rejected, (state, action) => {
+      const request = state.currentOfferRequest;
+      if (request?.requestId === action.meta.arg.offerRequestId) {
+        request.nearOffersStatus = RequestStatus.Failed;
+      }
+    })
+    .addCase(loadReviews, (state, action) => {
+      const request = state.currentOfferRequest;
+      if (request?.requestId === action.payload.offerRequestId) {
+        request.reviews = action.payload.reviews;
+        request.reviewsStatus = RequestStatus.Succeeded;
+      }
+    })
+    .addCase(fetchReviews.rejected, (state, action) => {
+      const request = state.currentOfferRequest;
+      if (request?.requestId === action.meta.arg.offerRequestId) {
+        request.reviewsStatus = RequestStatus.Failed;
+      }
+    })
+    .addCase(dropCurrentOffer, (state, action) => {
+      if (state.currentOfferRequest?.requestId === action.payload) {
+        state.currentOfferRequest = null;
+      }
+    })
+    .addCase(setAuthorizationStatus, (state, action) => {
+      state.authorizationStatus = action.payload;
     });
 });

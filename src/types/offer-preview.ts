@@ -4,7 +4,7 @@ export type OfferPreview = Pick<
   Offer,
   | 'id'
   | 'title'
-  | 'housingType'
+  | 'type'
   | 'price'
   | 'city'
   | 'location'
