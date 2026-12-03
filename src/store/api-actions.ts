@@ -4,18 +4,30 @@ import { StatusCodes } from 'http-status-codes';
 import { ActionNamespace } from '../enums/action-namespace';
 import { APIRoute } from '../enums/api-route';
 import { AppRoute } from '../enums/app-route';
+import { AuthorizationStatus } from '../enums/authorization-status';
+import { dropAuthToken, saveAuthToken } from '../services/auth-token';
 import type { AppDispatch, AppState } from '../types/app-state';
+import type { AuthorizationData } from '../types/authorization-data';
 import type { Offer } from '../types/offer';
 import type { OfferPreview } from '../types/offer-preview';
 import type { OfferQuery } from '../types/offer-query';
 import type { OfferReview } from '../types/offer-review';
-import { loadCurrentOffer, loadNearOffers, loadOffers, loadReviews, redirectToRoute } from './actions';
+import type { UserData } from '../types/user-data';
+import {
+  loadCurrentOffer,
+  loadNearOffers,
+  loadOffers,
+  loadReviews,
+  redirectToRoute,
+  setAuthorizationStatus,
+} from './actions';
 import browserHistory from '../constants/browser-history';
 
-type APIThunkConfig = {
+type APIThunkConfig<TRejectedValue = unknown> = {
   dispatch: AppDispatch;
   state: AppState;
   extra: AxiosInstance;
+  rejectValue: TRejectedValue;
 };
 
 export const fetchOffers = createAsyncThunk<void, undefined, APIThunkConfig>(
@@ -67,6 +79,58 @@ export const fetchReviews = createAsyncThunk<void, OfferQuery, APIThunkConfig>(
     const { data } = await api.get<OfferReview[]>(`${APIRoute.Comments}/${encodeURIComponent(offerId)}`, { signal });
     if (!signal.aborted) {
       dispatch(loadReviews({ reviews: data, offerRequestId }));
+    }
+  },
+);
+
+export const checkAuthorizationStatus = createAsyncThunk<void, undefined, APIThunkConfig>(
+  `${ActionNamespace.User}/checkAuthorizationStatus`,
+  async (_arg, { dispatch, extra: api, signal }) => {
+    try {
+      await api.get(APIRoute.Login, { signal });
+      if (!signal.aborted) {
+        dispatch(setAuthorizationStatus(AuthorizationStatus.Auth));
+      }
+    } catch {
+      if (!signal.aborted) {
+        dispatch(setAuthorizationStatus(AuthorizationStatus.NoAuth));
+        dropAuthToken();
+      }
+    }
+  },
+);
+export const login = createAsyncThunk<void, AuthorizationData, APIThunkConfig<string>>(
+  `${ActionNamespace.User}/login`,
+  async (credentials, { dispatch, extra: api, rejectWithValue, signal }) => {
+    try {
+      const { data } = await api.post<UserData>(APIRoute.Login, credentials, { signal });
+      if (!signal.aborted) {
+        saveAuthToken(data.token);
+        dispatch(setAuthorizationStatus(AuthorizationStatus.Auth));
+      }
+    } catch (error) {
+      if (isAxiosError(error) && error.response?.status === Number(StatusCodes.BAD_REQUEST)) {
+        return rejectWithValue('Invalid email or password');
+      }
+
+      throw error;
+    }
+  },
+);
+export const logout = createAsyncThunk<void, undefined, APIThunkConfig>(
+  `${ActionNamespace.User}/logout`,
+  async (_arg, { dispatch, extra: api, signal }) => {
+    try {
+      await api.delete(APIRoute.Logout, { signal });
+    } catch (error) {
+      if (!isAxiosError(error) || error.response?.status !== Number(StatusCodes.UNAUTHORIZED)) {
+        throw error;
+      }
+    }
+
+    if (!signal.aborted) {
+      dropAuthToken();
+      dispatch(setAuthorizationStatus(AuthorizationStatus.NoAuth));
     }
   },
 );

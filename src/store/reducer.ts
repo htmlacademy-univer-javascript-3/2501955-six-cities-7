@@ -25,7 +25,7 @@ type InitialState = {
 };
 
 const initialState: InitialState = {
-  authorizationStatus: AuthorizationStatus.NoAuth,
+  authorizationStatus: AuthorizationStatus.Unknown,
   currentCity: CityName.Paris,
   favorites: [],
   offersRequest: {
