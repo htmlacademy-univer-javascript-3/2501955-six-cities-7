@@ -4,26 +4,15 @@ import { Helmet } from 'react-helmet-async';
 import type { CityName } from '../../enums/city-name';
 import { useAppSelector } from '../../hooks/use-app-selector';
 import type { OfferPreview } from '../../types/offer-preview';
+import type { OffersByCity } from './types/offers-by-city';
+import { mapOffersByCity } from './utils/map-offers-by-city';
 import Logo from '../../components/logo/logo';
 import FavoritesPageEmptyState from './components/favorites-page-empty-state.tsx/favorites-page-empty-state';
 import FavoritesPageLocationItem from './components/favorites-page-location-item/favorites-page-location-item';
 
-type OffersByCity = Partial<Record<CityName, OfferPreview[]>>;
-
-const getOffersByCity = (offers: OfferPreview[]): OffersByCity => offers.reduce<OffersByCity>(
-  (result, offer) => {
-    const cityName: CityName = offer.city.name;
-    (result[cityName] ??= []).push(offer);
-
-    return result;
-  },
-  {}
-);
-
 function FavoritesPage(): ReactElement {
   const offers: OfferPreview[] = useAppSelector((state) => state.favorites);
-
-  const offersByCity: OffersByCity = getOffersByCity(offers);
+  const offersByCity: OffersByCity = mapOffersByCity(offers);
   const isEmpty: boolean = !offers.length;
 
   return (

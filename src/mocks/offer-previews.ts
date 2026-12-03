@@ -1,7 +1,7 @@
-import type { Offer } from '../types/offer';
 import type { OfferPreview } from '../types/offer-preview';
+import { OFFERS } from './offers';
 
-export const mapOffersToPreviews: (offers: Offer[]) => OfferPreview[] = (offers) => offers.map((offer) => ({
+export const OFFER_PREVIEWS: OfferPreview[] = OFFERS.map((offer) => ({
   id: offer.id,
   title: offer.title,
   housingType: offer.housingType,

@@ -6,13 +6,12 @@ import { useAppDispatch } from '../../hooks/use-app-dispatch';
 import { useAppSelector } from '../../hooks/use-app-selector';
 import type { OfferLocation } from '../../types/offer-location';
 import type { OfferPreview } from '../../types/offer-preview';
+import { setCurrentCity } from '../../store/actions';
 import { getCurrentCityOfferPreviews } from '../../store/selectors';
 import Map from '../../components/map/map';
 import MainPageEmptyState from './components/main-page-empty-state/main-page-empty-state';
 import MainPageOffersList from './components/main-page-offers-list/main-page-offers-list';
 import MainPageTabs from './components/main-page-tabs/main-page-tabs';
-import { setCurrentCity } from '../../store/actions';
-
 
 function MainPage(): ReactElement {
   const [hoveredOfferId, setHoveredOfferId] = useState<string | null>(null);

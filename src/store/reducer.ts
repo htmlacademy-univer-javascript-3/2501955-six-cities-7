@@ -2,10 +2,9 @@ import { createReducer } from '@reduxjs/toolkit';
 import { AuthorizationStatus } from '../enums/authorization-status';
 import { CityName } from '../enums/city-name';
 import { OFFERS } from '../mocks/offers';
+import { OFFER_PREVIEWS } from '../mocks/offer-previews';
 import { OFFER_REVIEWS } from '../mocks/offer-reviews';
 import type { AppState } from '../types/app-state';
-import type { OfferPreview } from '../types/offer-preview';
-import { mapOffersToPreviews } from '../utils/map-offers-to-previews';
 import {
   dropCurrentOffer,
   fetchCurrentOffer,
@@ -16,8 +15,6 @@ import {
   setAuthorizationStatus,
   setCurrentCity,
 } from './actions';
-
-const OFFER_PREVIEWS: OfferPreview[] = mapOffersToPreviews(OFFERS);
 
 const initialState: AppState = {
   authorizationStatus: AuthorizationStatus.NoAuth,
