@@ -5,6 +5,7 @@ import { ActionNamespace } from '../enums/action-namespace';
 import { APIRoute } from '../enums/api-route';
 import { AppRoute } from '../enums/app-route';
 import { AuthorizationStatus } from '../enums/authorization-status';
+import { RequestStatus } from '../enums/request-status';
 import { dropAuthToken, saveAuthToken } from '../services/auth-token';
 import type { AppDispatch, AppState } from '../types/app-state';
 import type { AuthorizationData } from '../types/authorization-data';
@@ -15,6 +16,7 @@ import type { OfferReview } from '../types/offer-review';
 import type { UserData } from '../types/user-data';
 import {
   loadCurrentOffer,
+  loadFavorites,
   loadNearOffers,
   loadOffers,
   loadReviews,
@@ -40,6 +42,22 @@ export const fetchOffers = createAsyncThunk<void, undefined, APIThunkConfig>(
   },
 );
 
+export const fetchFavorites = createAsyncThunk<void, undefined, APIThunkConfig>(
+  `${ActionNamespace.Favorites}/fetch`,
+  async (_arg, { dispatch, extra: api, requestId, signal }) => {
+    const { data } = await api.get<OfferPreview[]>(APIRoute.Favorite, { signal });
+    if (!signal.aborted) {
+      dispatch(loadFavorites({ offers: data, requestId }));
+    }
+  },
+  {
+    condition: (_arg, { getState }): boolean => {
+      const { authorizationStatus, favoritesRequest }: AppState = getState();
+      return authorizationStatus === AuthorizationStatus.Auth && favoritesRequest.status !== RequestStatus.Pending;
+    },
+  },
+);
+
 export const fetchCurrentOffer = createAsyncThunk<void, string, APIThunkConfig>(
   `${ActionNamespace.CurrentOffer}/fetchOffer`,
   async (offerId, { dispatch, extra: api, getState, requestId, signal }) => {
@@ -48,7 +66,7 @@ export const fetchCurrentOffer = createAsyncThunk<void, string, APIThunkConfig>(
     try {
       const { data } = await api.get<Offer>(`${APIRoute.Offers}/${encodeURIComponent(offerId)}`, { signal });
       if (!signal.aborted) {
-        dispatch(loadCurrentOffer({ offer: data, offerRequestId: requestId }));
+        dispatch(loadCurrentOffer({ offer: data, requestId }));
       }
     } catch (error) {
       const isNotFound: boolean = isAxiosError(error) && error.response?.status === Number(StatusCodes.NOT_FOUND);
@@ -66,19 +84,19 @@ export const fetchCurrentOffer = createAsyncThunk<void, string, APIThunkConfig>(
 );
 export const fetchNearOffers = createAsyncThunk<void, OfferQuery, APIThunkConfig>(
   `${ActionNamespace.CurrentOffer}/fetchNearOffers`,
-  async ({ offerId, offerRequestId }, { dispatch, extra: api, signal }) => {
+  async ({ offerId, requestId }, { dispatch, extra: api, signal }) => {
     const { data } = await api.get<OfferPreview[]>(`${APIRoute.Offers}/${encodeURIComponent(offerId)}/nearby`, { signal });
     if (!signal.aborted) {
-      dispatch(loadNearOffers({ nearOffers: data, offerRequestId }));
+      dispatch(loadNearOffers({ nearOffers: data, requestId }));
     }
   },
 );
 export const fetchReviews = createAsyncThunk<void, OfferQuery, APIThunkConfig>(
   `${ActionNamespace.CurrentOffer}/fetchReviews`,
-  async ({ offerId, offerRequestId }, { dispatch, extra: api, signal }) => {
+  async ({ offerId, requestId }, { dispatch, extra: api, signal }) => {
     const { data } = await api.get<OfferReview[]>(`${APIRoute.Comments}/${encodeURIComponent(offerId)}`, { signal });
     if (!signal.aborted) {
-      dispatch(loadReviews({ reviews: data, offerRequestId }));
+      dispatch(loadReviews({ reviews: data, requestId }));
     }
   },
 );
@@ -90,6 +108,7 @@ export const checkAuthorizationStatus = createAsyncThunk<void, undefined, APIThu
       await api.get(APIRoute.Login, { signal });
       if (!signal.aborted) {
         dispatch(setAuthorizationStatus(AuthorizationStatus.Auth));
+        void dispatch(fetchFavorites());
       }
     } catch {
       if (!signal.aborted) {
@@ -107,6 +126,7 @@ export const login = createAsyncThunk<void, AuthorizationData, APIThunkConfig<st
       if (!signal.aborted) {
         saveAuthToken(data.token);
         dispatch(setAuthorizationStatus(AuthorizationStatus.Auth));
+        void dispatch(fetchFavorites());
       }
     } catch (error) {
       if (isAxiosError(error) && error.response?.status === Number(StatusCodes.BAD_REQUEST)) {

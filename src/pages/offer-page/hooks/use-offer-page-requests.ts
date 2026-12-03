@@ -19,8 +19,8 @@ export function useOfferPageRequests(offerId: string | undefined): void {
     }
 
     const offerRequest: PendingOfferPageRequest = dispatch(fetchCurrentOffer(offerId));
-    const offerRequestId: string = offerRequest.requestId;
-    const query: OfferQuery = { offerId, offerRequestId };
+    const requestId: string = offerRequest.requestId;
+    const query: OfferQuery = { offerId, requestId };
     const pendingRequests: PendingOfferPageRequest[] = [
       offerRequest,
       dispatch(fetchNearOffers(query)),
@@ -29,7 +29,7 @@ export function useOfferPageRequests(offerId: string | undefined): void {
 
     return () => {
       pendingRequests.forEach((request) => request.abort());
-      dispatch(dropCurrentOffer(offerRequestId));
+      dispatch(dropCurrentOffer(requestId));
     };
   }, [offerId, dispatch]);
 }

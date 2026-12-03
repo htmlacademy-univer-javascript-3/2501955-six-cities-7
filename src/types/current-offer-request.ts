@@ -3,7 +3,7 @@ import type { Offer } from './offer';
 import type { OfferPreview } from './offer-preview';
 import type { OfferReview } from './offer-review';
 
-export type OfferRequest = {
+export type CurrentOfferRequest = {
   offerId: string;
   requestId: string;
   offer: Offer | null;

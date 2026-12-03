@@ -5,8 +5,8 @@ import { useParams } from 'react-router-dom';
 import { RequestStatus } from '../../enums/request-status';
 import { useAppSelector } from '../../hooks/use-app-selector';
 import { getIsAuthorized } from '../../store/selectors';
+import type { CurrentOfferRequest } from '../../types/current-offer-request';
 import type { OfferPreview } from '../../types/offer-preview';
-import type { OfferRequest } from '../../types/offer-request';
 import type { OfferReview } from '../../types/offer-review';
 import { addPluralEnding } from '../../utils/add-plural-ending';
 import { capitalize } from '../../utils/capitalize';
@@ -25,7 +25,7 @@ const REVIEWS_LIMIT: number = 10;
 function OfferPage(): ReactElement {
   const { id } = useParams();
   const isAuthorized: boolean = useAppSelector(getIsAuthorized);
-  const request: OfferRequest | null = useAppSelector((state) => state.currentOfferRequest);
+  const request: CurrentOfferRequest | null = useAppSelector((state) => state.currentOfferRequest);
 
   useOfferPageRequests(id);
 
@@ -43,7 +43,7 @@ function OfferPage(): ReactElement {
       </div>
     );
   } else {
-    const { offer, nearOffersStatus, reviews, reviewsStatus, nearOffers }: OfferRequest = request;
+    const { offer, nearOffersStatus, reviews, reviewsStatus, nearOffers }: CurrentOfferRequest = request;
     const displayedNearOffers: OfferPreview[] = nearOffers.slice(0, NEAR_OFFERS_LIMIT);
     const displayedReviews: OfferReview[] = [...reviews]
       .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
