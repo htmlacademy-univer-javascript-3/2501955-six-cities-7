@@ -7,6 +7,7 @@ import { useAppSelector } from '../../hooks/use-app-selector';
 import { getIsAuthorized } from '../../store/selectors';
 import type { OfferPreview } from '../../types/offer-preview';
 import type { OfferRequest } from '../../types/offer-request';
+import type { OfferReview } from '../../types/offer-review';
 import { addPluralEnding } from '../../utils/add-plural-ending';
 import { capitalize } from '../../utils/capitalize';
 import { useOfferPageRequests } from './hooks/use-offer-page-requests';
@@ -19,6 +20,7 @@ import OfferPageReview from './components/offer-page-review/offer-page-review';
 import OfferPageReviewForm from './components/offer-page-review-form/offer-page-review-form';
 
 const NEAR_OFFERS_LIMIT: number = 3;
+const REVIEWS_LIMIT: number = 10;
 
 function OfferPage(): ReactElement {
   const { id } = useParams();
@@ -43,6 +45,9 @@ function OfferPage(): ReactElement {
   } else {
     const { offer, nearOffersStatus, reviews, reviewsStatus, nearOffers }: OfferRequest = request;
     const displayedNearOffers: OfferPreview[] = nearOffers.slice(0, NEAR_OFFERS_LIMIT);
+    const displayedReviews: OfferReview[] = [...reviews]
+      .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
+      .slice(0, REVIEWS_LIMIT);
 
     content = (
       <>
@@ -147,7 +152,7 @@ function OfferPage(): ReactElement {
                   <p role="alert">Could not load reviews.</p>
                 )}
                 <ul className="reviews__list">
-                  {reviews.map((review) => (
+                  {displayedReviews.map((review) => (
                     <OfferPageReview key={review.id} review={review} />
                   ))}
                 </ul>
