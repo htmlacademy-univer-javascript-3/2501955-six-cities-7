@@ -5,22 +5,29 @@ import {
   type ChangeEvent,
   type FormEvent,
 } from 'react';
+import { useAppDispatch } from '../../../../hooks/use-app-dispatch';
+import { postReview } from '../../../../store/api-actions';
+import type { AppDispatch } from '../../../../types/app-state';
+import type { OfferQuery } from '../../../../types/offer-query';
 import { OFFER_REVIEW_MAX_COMMENT_LENGTH, OFFER_REVIEW_MIN_COMMENT_LENGTH } from './constants/offer-review-comment-length';
 import { OFFER_REVIEW_FORM_CONTROL_MODELS } from './constants/offer-review-form-control-models';
 import { OFFER_REVIEW_FORM_INITIAL_DATA } from './constants/offer-review-form-initial-data';
 import type { OfferReviewFormData } from './types/offer-review-form-data';
 
-function OfferPageReviewForm(): ReactElement {
+type OfferPageReviewFormProps = OfferQuery;
+
+function OfferPageReviewForm({ offerId, requestId }: OfferPageReviewFormProps): ReactElement {
+  const dispatch: AppDispatch = useAppDispatch();
   const [formData, setFormData] = useState<OfferReviewFormData>(OFFER_REVIEW_FORM_INITIAL_DATA);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
-  const commentLength: number = formData.comment.trim().length;
-  const isSubmitDisabled: boolean =
-    formData.rating === null ||
-    commentLength < OFFER_REVIEW_MIN_COMMENT_LENGTH ||
-    commentLength > OFFER_REVIEW_MAX_COMMENT_LENGTH ||
-    isSubmitting;
+  const { rating, comment }: OfferReviewFormData = formData;
+  const trimmedComment: string = comment.trim();
+  const isCommentValid: boolean =
+    trimmedComment.length >= OFFER_REVIEW_MIN_COMMENT_LENGTH &&
+    trimmedComment.length <= OFFER_REVIEW_MAX_COMMENT_LENGTH;
+  const canSubmit = rating !== null && isCommentValid && !isSubmitting;
 
   const handleRatingChange = (event: ChangeEvent<HTMLInputElement>): void => {
     setFormData((previousData) => ({
@@ -38,21 +45,21 @@ function OfferPageReviewForm(): ReactElement {
   };
   const handleSubmit = (event: FormEvent<HTMLFormElement>): void => {
     event.preventDefault();
-    if (isSubmitDisabled) {
+    if (!canSubmit) {
       return;
     }
 
     setIsSubmitting(true);
     setSubmitError(null);
 
-    try {
-      /** @todo реализовать отправку данных формы в следующих заданиях */
-      setFormData(OFFER_REVIEW_FORM_INITIAL_DATA);
-    } catch {
-      setSubmitError('Failed to submit a review. Try again');
-    } finally {
+    void dispatch(postReview({ offerId, requestId, rating, comment: trimmedComment })).then((result) => {
       setIsSubmitting(false);
-    }
+      if (postReview.fulfilled.match(result)) {
+        setFormData(OFFER_REVIEW_FORM_INITIAL_DATA);
+      } else {
+        setSubmitError('Failed to submit a review. Try again');
+      }
+    });
   };
 
   return (
@@ -61,36 +68,41 @@ function OfferPageReviewForm(): ReactElement {
         Your review
       </label>
       <div className="reviews__rating-form form__rating">
-        {OFFER_REVIEW_FORM_CONTROL_MODELS.map(({ title, value }) => (
-          <Fragment key={value}>
-            <input
-              className="form__rating-input visually-hidden"
-              name="rating"
-              value={value}
-              id={`${value}-stars`}
-              type="radio"
-              checked={formData.rating === value}
-              disabled={isSubmitting}
-              onChange={handleRatingChange}
-            />
-            <label
-              htmlFor={`${value}-stars`}
-              className="reviews__rating-label form__rating-label"
-              title={title}
-            >
-              <svg className="form__star-image" width="37" height="33">
-                <use xlinkHref="#icon-star" />
-              </svg>
-            </label>
-          </Fragment>
-        ))}
+        {OFFER_REVIEW_FORM_CONTROL_MODELS.map(({ title, value }) => {
+          const inputId: string = `${value}-stars`;
+
+          return (
+            <Fragment key={value}>
+              <input
+                className="form__rating-input visually-hidden"
+                name="rating"
+                value={value}
+                id={inputId}
+                type="radio"
+                aria-label={title}
+                checked={rating === value}
+                disabled={isSubmitting}
+                onChange={handleRatingChange}
+              />
+              <label
+                htmlFor={inputId}
+                className="reviews__rating-label form__rating-label"
+                title={title}
+              >
+                <svg className="form__star-image" width="37" height="33">
+                  <use xlinkHref="#icon-star" />
+                </svg>
+              </label>
+            </Fragment>
+          );
+        })}
       </div>
       <textarea
         className="reviews__textarea form__textarea"
         id="review"
         name="review"
         placeholder="Tell how was your stay, what you like and what can be improved"
-        value={formData.comment}
+        value={comment}
         disabled={isSubmitting}
         onChange={handleCommentChange}
         minLength={OFFER_REVIEW_MIN_COMMENT_LENGTH}
@@ -109,7 +121,7 @@ function OfferPageReviewForm(): ReactElement {
         <button
           className="reviews__submit form__submit button"
           type="submit"
-          disabled={isSubmitDisabled}
+          disabled={!canSubmit}
         >
           {isSubmitting ? 'Submitting...' : 'Submit'}
         </button>

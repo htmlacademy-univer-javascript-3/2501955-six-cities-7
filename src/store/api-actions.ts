@@ -13,8 +13,10 @@ import type { Offer } from '../types/offer';
 import type { OfferPreview } from '../types/offer-preview';
 import type { OfferQuery } from '../types/offer-query';
 import type { OfferReview } from '../types/offer-review';
+import type { PostReviewQuery } from '../types/post-review-query';
 import type { UserData } from '../types/user-data';
 import {
+  addReview,
   loadCurrentOffer,
   loadFavorites,
   loadNearOffers,
@@ -97,6 +99,20 @@ export const fetchReviews = createAsyncThunk<void, OfferQuery, APIThunkConfig>(
     const { data } = await api.get<OfferReview[]>(`${APIRoute.Comments}/${encodeURIComponent(offerId)}`, { signal });
     if (!signal.aborted) {
       dispatch(loadReviews({ reviews: data, requestId }));
+    }
+  },
+);
+
+export const postReview = createAsyncThunk<void, PostReviewQuery, APIThunkConfig>(
+  `${ActionNamespace.CurrentOffer}/postReview`,
+  async ({ offerId, requestId, comment, rating }, { dispatch, extra: api, signal }) => {
+    const { data } = await api.post<OfferReview>(
+      `${APIRoute.Comments}/${encodeURIComponent(offerId)}`,
+      { comment, rating },
+      { signal },
+    );
+    if (!signal.aborted) {
+      dispatch(addReview({ review: data, requestId }));
     }
   },
 );

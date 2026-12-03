@@ -4,8 +4,10 @@ import { CityName } from '../enums/city-name';
 import { RequestStatus } from '../enums/request-status';
 import type { CurrentOfferRequest } from '../types/current-offer-request';
 import type { FavoritesRequest } from '../types/favorites-request';
+import type { OfferReview } from '../types/offer-review';
 import type { OffersRequest } from '../types/offers-request';
 import {
+  addReview,
   dropCurrentOffer,
   loadCurrentOffer,
   loadFavorites,
@@ -113,8 +115,20 @@ export const reducer = createReducer(initialState, (builder) => {
     .addCase(loadReviews, (state, action) => {
       const request = state.currentOfferRequest;
       if (request?.requestId === action.payload.requestId) {
-        request.reviews = action.payload.reviews;
+        const loadedReviews: OfferReview[] = action.payload.reviews;
+        const loadedReviewIds: Set<string> = new Set(loadedReviews.map((review) => review.id));
+        request.reviews = [
+          ...loadedReviews,
+          ...request.reviews.filter((review) => !loadedReviewIds.has(review.id)),
+        ];
         request.reviewsStatus = RequestStatus.Succeeded;
+      }
+    })
+    .addCase(addReview, (state, action) => {
+      const request: CurrentOfferRequest | null = state.currentOfferRequest;
+      const review: OfferReview = action.payload.review;
+      if (request?.requestId === action.payload.requestId && !request.reviews.some(({ id }) => id === review.id)) {
+        request.reviews.push(review);
       }
     })
     .addCase(fetchReviews.rejected, (state, action) => {
