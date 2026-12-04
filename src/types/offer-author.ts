@@ -1,5 +1,5 @@
 export type OfferAuthor = {
   name: string;
-  avatar: string;
+  avatarUrl: string;
   isPro: boolean;
 };

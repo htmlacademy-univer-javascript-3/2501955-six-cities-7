@@ -31,7 +31,7 @@ function OfferCard({
     isFavorite,
     rating,
     title,
-    housingType,
+    type,
   } = offer;
 
   return (
@@ -73,7 +73,7 @@ function OfferCard({
           <Link to={`${AppRoute.Offer}/${id}`}>{title}</Link>
         </h2>
         <p className="place-card__type">
-          {capitalize(housingType)}
+          {capitalize(type)}
         </p>
       </div>
     </article>

@@ -1,28 +1,55 @@
-import { createAction, type ActionCreatorWithPayload, type ActionCreatorWithoutPayload } from '@reduxjs/toolkit';
+import {
+  createAction,
+  type ActionCreatorWithPayload,
+} from '@reduxjs/toolkit';
 import { ActionNamespace } from '../enums/action-namespace';
+import type { AppRoute } from '../enums/app-route';
 import type { AuthorizationStatus } from '../enums/authorization-status';
 import type { CityName } from '../enums/city-name';
+import type { Offer } from '../types/offer';
+import type { OfferPreview } from '../types/offer-preview';
+import type { OfferReview } from '../types/offer-review';
 
-export const setAuthorizationStatus: ActionCreatorWithPayload<AuthorizationStatus> =
-  createAction<AuthorizationStatus>(`${ActionNamespace.AuthorizationStatus}/set`);
+type OfferRequestPayload = {
+  offerRequestId: string;
+};
 
-export const setCurrentCity: ActionCreatorWithPayload<CityName> =
-  createAction<CityName>(`${ActionNamespace.CurrentCity}/set`);
+type LoadCurrentOfferPayload = OfferRequestPayload & {
+  offer: Offer;
+};
 
-export const fetchFavorites: ActionCreatorWithoutPayload =
-  createAction<void>(`${ActionNamespace.Favorites}/fetch`);
+type LoadNearOffersPayload = OfferRequestPayload & {
+  nearOffers: OfferPreview[];
+};
 
-export const fetchOffers: ActionCreatorWithoutPayload =
-  createAction<void>(`${ActionNamespace.Offers}/fetch`);
+type LoadReviewsPayload = OfferRequestPayload & {
+  reviews: OfferReview[];
+};
 
-export const fetchCurrentOffer: ActionCreatorWithPayload<string> =
-  createAction<string>(`${ActionNamespace.CurrentOffer}/fetch`);
-export const dropCurrentOffer: ActionCreatorWithoutPayload =
-  createAction<void>(`${ActionNamespace.CurrentOffer}/drop`);
+export const setCurrentCity: ActionCreatorWithPayload<CityName> = createAction<CityName>(
+  `${ActionNamespace.App}/setCurrentCity`
+);
+export const redirectToRoute: ActionCreatorWithPayload<AppRoute> = createAction<AppRoute>(
+  `${ActionNamespace.App}/redirectToRoute`
+);
 
-export const fetchNearOffers: ActionCreatorWithPayload<string> =
-  createAction<string>(`${ActionNamespace.NearOffers}/fetch`);
+export const loadOffers: ActionCreatorWithPayload<OfferPreview[]> = createAction<OfferPreview[]>(
+  `${ActionNamespace.Offers}/load`
+);
 
-export const fetchReviews: ActionCreatorWithPayload<string> =
-  createAction<string>(`${ActionNamespace.Reviews}/fetch`);
+export const loadCurrentOffer: ActionCreatorWithPayload<LoadCurrentOfferPayload> = createAction<LoadCurrentOfferPayload>(
+  `${ActionNamespace.CurrentOffer}/loadOffer`,
+);
+export const loadNearOffers: ActionCreatorWithPayload<LoadNearOffersPayload> = createAction<LoadNearOffersPayload>(
+  `${ActionNamespace.CurrentOffer}/loadNearOffers`,
+);
+export const loadReviews: ActionCreatorWithPayload<LoadReviewsPayload> = createAction<LoadReviewsPayload>(
+  `${ActionNamespace.CurrentOffer}/loadReviews`,
+);
+export const dropCurrentOffer: ActionCreatorWithPayload<string> = createAction<string>(
+  `${ActionNamespace.CurrentOffer}/drop`,
+);
 
+export const setAuthorizationStatus: ActionCreatorWithPayload<AuthorizationStatus> = createAction<AuthorizationStatus>(
+  `${ActionNamespace.User}/setAuthorizationStatus`,
+);

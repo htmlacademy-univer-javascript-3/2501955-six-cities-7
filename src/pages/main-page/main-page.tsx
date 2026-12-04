@@ -2,12 +2,13 @@ import classNames from 'classnames';
 import { useState, type ReactElement } from 'react';
 import { Helmet } from 'react-helmet-async';
 import type { CityName } from '../../enums/city-name';
+import { RequestStatus } from '../../enums/request-status';
 import { useAppDispatch } from '../../hooks/use-app-dispatch';
 import { useAppSelector } from '../../hooks/use-app-selector';
-import type { OfferLocation } from '../../types/offer-location';
 import type { OfferPreview } from '../../types/offer-preview';
 import { setCurrentCity } from '../../store/actions';
 import { getCurrentCityOfferPreviews } from '../../store/selectors';
+import Loader from '../../components/loader/loader';
 import Map from '../../components/map/map';
 import MainPageEmptyState from './components/main-page-empty-state/main-page-empty-state';
 import MainPageOffersList from './components/main-page-offers-list/main-page-offers-list';
@@ -19,13 +20,53 @@ function MainPage(): ReactElement {
 
   const activeTab: CityName = useAppSelector((state) => state.currentCity);
   const activeTabOffers: OfferPreview[] = useAppSelector(getCurrentCityOfferPreviews);
-  const activeTabLocation: OfferLocation | undefined = activeTabOffers[0]?.city.location;
-  const isEmpty: boolean = !activeTabOffers.length;
+  const [firstOffer] = activeTabOffers;
+  const offersStatus: RequestStatus = useAppSelector((state) => state.offersRequest.status);
 
   const handleTabChange = (cityName: CityName): void => {
     setHoveredOfferId(null);
     dispatch(setCurrentCity(cityName));
   };
+
+  let isEmpty: boolean = false;
+  let placesContent: ReactElement | null = null;
+  let mapContent: ReactElement | null = null;
+
+  switch (offersStatus) {
+    case RequestStatus.Pending:
+      placesContent = <Loader label="Loading offers..." />;
+      break;
+    case RequestStatus.Failed:
+      placesContent = <p role="alert">Could not load offers. Please try again later.</p>;
+      break;
+    case RequestStatus.Succeeded:
+      if (!firstOffer) {
+        isEmpty = true;
+        placesContent = <MainPageEmptyState currentCity={activeTab} />;
+        break;
+      }
+
+      placesContent = (
+        <MainPageOffersList
+          offers={activeTabOffers}
+          offersCityName={activeTab}
+          onOfferHover={setHoveredOfferId}
+        />
+      );
+      mapContent = (
+        <Map
+          center={firstOffer.city.location}
+          points={activeTabOffers.map((offer) => ({
+            id: offer.id,
+            ...offer.location
+          }))}
+          activePointId={hoveredOfferId}
+        />
+      );
+      break;
+    case RequestStatus.Idle:
+      break;
+  }
 
   return (
     <>
@@ -49,26 +90,9 @@ function MainPage(): ReactElement {
               'cities__places-container--empty': isEmpty,
             })}
           >
-            {isEmpty ? (
-              <MainPageEmptyState currentCity={activeTab} />
-            ) : (
-              <MainPageOffersList
-                offers={activeTabOffers}
-                offersCityName={activeTab}
-                onOfferHover={setHoveredOfferId}
-              />
-            )}
+            {placesContent}
             <div className="cities__right-section">
-              {!isEmpty && (
-                <Map
-                  center={activeTabLocation}
-                  points={activeTabOffers.map((offer) => ({
-                    id: offer.id,
-                    ...offer.location
-                  }))}
-                  activePointId={hoveredOfferId}
-                />
-              )}
+              {mapContent}
             </div>
           </div>
         </div>
