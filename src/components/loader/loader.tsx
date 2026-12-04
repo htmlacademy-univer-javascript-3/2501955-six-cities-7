@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react';
-import './styles/loader.css';
+import './loader.module.css';
 
 type LoaderProps = {
   label: string;
