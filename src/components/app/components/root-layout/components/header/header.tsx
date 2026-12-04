@@ -7,7 +7,7 @@ import { useAppDispatch } from '../../../../../../hooks/use-app-dispatch';
 import { useAppSelector } from '../../../../../../hooks/use-app-selector';
 import { logout } from '../../../../../../store/api-actions';
 import type { AppDispatch } from '../../../../../../types/app-state';
-import { getUserEmail } from '../../../../../../utils/get-user-email';
+import type { UserState } from '../../../../../../types/user-state';
 import Logo from '../../../../../logo/logo';
 
 type HeaderProps = {
@@ -22,7 +22,7 @@ function Header({
   isLoginPage,
 }: HeaderProps): ReactElement {
   const dispatch: AppDispatch = useAppDispatch();
-  const authorizationStatus: AuthorizationStatus = useAppSelector((state) => state.authorizationStatus);
+  const { authorizationStatus, email }: UserState = useAppSelector((state) => state.user);
   const isAuthorized: boolean = authorizationStatus === AuthorizationStatus.Auth;
   const shouldShowNavigation: boolean = !isLoginPage && authorizationStatus !== AuthorizationStatus.Unknown;
   const [logoutStatus, setLogoutStatus] = useState<RequestStatus>(RequestStatus.Idle);
@@ -57,7 +57,7 @@ function Header({
                     <div className="header__avatar-wrapper user__avatar-wrapper" />
                     {isAuthorized ? (
                       <>
-                        <span className="header__user-name user__name">{getUserEmail() ?? 'Favorites'}</span>
+                        <span className="header__user-name user__name">{email ?? 'Favorites'}</span>
                         <span className="header__favorite-count">{favoritesCount}</span>
                       </>
                     ) : (

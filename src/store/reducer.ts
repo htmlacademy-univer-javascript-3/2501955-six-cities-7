@@ -5,6 +5,7 @@ import { RequestStatus } from '../enums/request-status';
 import type { CurrentOfferRequest } from '../types/current-offer-request';
 import type { FavoritesRequest } from '../types/favorites-request';
 import type { OffersRequest } from '../types/offers-request';
+import type { UserState } from '../types/user-state';
 import {
   dropCurrentOffer,
   loadCurrentOffer,
@@ -12,21 +13,20 @@ import {
   loadNearOffers,
   loadOffers,
   loadReviews,
-  setAuthorizationStatus,
   setCurrentCity,
+  setUser,
 } from './actions';
 import { fetchCurrentOffer, fetchFavorites, fetchNearOffers, fetchOffers, fetchReviews } from './api-actions';
 
 type InitialState = {
-  authorizationStatus: AuthorizationStatus;
   currentCity: CityName;
   favoritesRequest: FavoritesRequest;
   offersRequest: OffersRequest;
   currentOfferRequest: CurrentOfferRequest | null;
+  user: UserState;
 };
 
 const initialState: InitialState = {
-  authorizationStatus: AuthorizationStatus.Unknown,
   currentCity: CityName.Paris,
   favoritesRequest: {
     offers: [],
@@ -38,6 +38,10 @@ const initialState: InitialState = {
     status: RequestStatus.Idle,
   },
   currentOfferRequest: null,
+  user: {
+    authorizationStatus: AuthorizationStatus.Unknown,
+    email: null,
+  },
 };
 
 export const reducer = createReducer(initialState, (builder) => {
@@ -128,9 +132,9 @@ export const reducer = createReducer(initialState, (builder) => {
         state.currentOfferRequest = null;
       }
     })
-    .addCase(setAuthorizationStatus, (state, action) => {
-      state.authorizationStatus = action.payload;
-      if (action.payload === AuthorizationStatus.NoAuth) {
+    .addCase(setUser, (state, action) => {
+      state.user = action.payload;
+      if (action.payload.authorizationStatus === AuthorizationStatus.NoAuth) {
         state.favoritesRequest.offers = [];
         state.favoritesRequest.status = RequestStatus.Idle;
         state.favoritesRequest.requestId = null;

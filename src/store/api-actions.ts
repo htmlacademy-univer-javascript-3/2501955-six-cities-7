@@ -21,8 +21,9 @@ import {
   loadOffers,
   loadReviews,
   redirectToRoute,
-  setAuthorizationStatus,
+  setUser,
 } from './actions';
+import { getIsAuthorized } from './selectors';
 import browserHistory from '../constants/browser-history';
 
 type APIThunkConfig<TRejectedValue = unknown> = {
@@ -52,8 +53,8 @@ export const fetchFavorites = createAsyncThunk<void, undefined, APIThunkConfig>(
   },
   {
     condition: (_arg, { getState }): boolean => {
-      const { authorizationStatus, favoritesRequest }: AppState = getState();
-      return authorizationStatus === AuthorizationStatus.Auth && favoritesRequest.status !== RequestStatus.Pending;
+      const state: AppState = getState();
+      return getIsAuthorized(state) && state.favoritesRequest.status !== RequestStatus.Pending;
     },
   },
 );
@@ -105,14 +106,14 @@ export const checkAuthorizationStatus = createAsyncThunk<void, undefined, APIThu
   `${ActionNamespace.User}/checkAuthorizationStatus`,
   async (_arg, { dispatch, extra: api, signal }) => {
     try {
-      await api.get(APIRoute.Login, { signal });
+      const { data: { email } } = await api.get<UserData>(APIRoute.Login, { signal });
       if (!signal.aborted) {
-        dispatch(setAuthorizationStatus(AuthorizationStatus.Auth));
+        dispatch(setUser({ authorizationStatus: AuthorizationStatus.Auth, email }));
         void dispatch(fetchFavorites());
       }
     } catch {
       if (!signal.aborted) {
-        dispatch(setAuthorizationStatus(AuthorizationStatus.NoAuth));
+        dispatch(setUser({ authorizationStatus: AuthorizationStatus.NoAuth, email: null }));
         dropAuthToken();
       }
     }
@@ -122,10 +123,10 @@ export const login = createAsyncThunk<void, AuthorizationData, APIThunkConfig<st
   `${ActionNamespace.User}/login`,
   async (credentials, { dispatch, extra: api, rejectWithValue, signal }) => {
     try {
-      const { data } = await api.post<UserData>(APIRoute.Login, credentials, { signal });
+      const { data: { token, email } } = await api.post<UserData>(APIRoute.Login, credentials, { signal });
       if (!signal.aborted) {
-        saveAuthToken(data.token);
-        dispatch(setAuthorizationStatus(AuthorizationStatus.Auth));
+        saveAuthToken(token);
+        dispatch(setUser({ authorizationStatus: AuthorizationStatus.Auth, email }));
         void dispatch(fetchFavorites());
       }
     } catch (error) {
@@ -150,7 +151,7 @@ export const logout = createAsyncThunk<void, undefined, APIThunkConfig>(
 
     if (!signal.aborted) {
       dropAuthToken();
-      dispatch(setAuthorizationStatus(AuthorizationStatus.NoAuth));
+      dispatch(setUser({ authorizationStatus: AuthorizationStatus.NoAuth, email: null }));
     }
   },
 );
