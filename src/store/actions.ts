@@ -4,26 +4,26 @@ import {
 } from '@reduxjs/toolkit';
 import { ActionNamespace } from '../enums/action-namespace';
 import type { AppRoute } from '../enums/app-route';
-import type { AuthorizationStatus } from '../enums/authorization-status';
 import type { CityName } from '../enums/city-name';
 import type { Offer } from '../types/offer';
 import type { OfferPreview } from '../types/offer-preview';
 import type { OfferReview } from '../types/offer-review';
+import type { UserState } from '../types/user-state';
 
-type OfferRequestPayload = {
-  offerRequestId: string;
+type RequestPayload = {
+  requestId: string;
 };
-
-type LoadCurrentOfferPayload = OfferRequestPayload & {
+type LoadCurrentOfferPayload = RequestPayload & {
   offer: Offer;
 };
-
-type LoadNearOffersPayload = OfferRequestPayload & {
+type LoadNearOffersPayload = RequestPayload & {
   nearOffers: OfferPreview[];
 };
-
-type LoadReviewsPayload = OfferRequestPayload & {
+type LoadReviewsPayload = RequestPayload & {
   reviews: OfferReview[];
+};
+type LoadFavoritesPayload = RequestPayload & {
+  offers: OfferPreview[];
 };
 
 export const setCurrentCity: ActionCreatorWithPayload<CityName> = createAction<CityName>(
@@ -35,6 +35,10 @@ export const redirectToRoute: ActionCreatorWithPayload<AppRoute> = createAction<
 
 export const loadOffers: ActionCreatorWithPayload<OfferPreview[]> = createAction<OfferPreview[]>(
   `${ActionNamespace.Offers}/load`
+);
+
+export const loadFavorites: ActionCreatorWithPayload<LoadFavoritesPayload> = createAction<LoadFavoritesPayload>(
+  `${ActionNamespace.Favorites}/load`,
 );
 
 export const loadCurrentOffer: ActionCreatorWithPayload<LoadCurrentOfferPayload> = createAction<LoadCurrentOfferPayload>(
@@ -50,6 +54,6 @@ export const dropCurrentOffer: ActionCreatorWithPayload<string> = createAction<s
   `${ActionNamespace.CurrentOffer}/drop`,
 );
 
-export const setAuthorizationStatus: ActionCreatorWithPayload<AuthorizationStatus> = createAction<AuthorizationStatus>(
-  `${ActionNamespace.User}/setAuthorizationStatus`,
+export const setUser: ActionCreatorWithPayload<UserState> = createAction<UserState>(
+  `${ActionNamespace.User}/set`,
 );

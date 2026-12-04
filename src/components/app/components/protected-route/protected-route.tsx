@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
 import { Navigate } from 'react-router-dom';
-import type { AuthorizationStatus } from '../../../../enums/authorization-status';
+import { AuthorizationStatus } from '../../../../enums/authorization-status';
 import type { AppRoute } from '../../../../enums/app-route';
 import { useAppSelector } from '../../../../hooks/use-app-selector';
+import Loader from '../../../loader/loader';
 
 type ProtectedRouteProps = {
   restrictedFor: AuthorizationStatus;
@@ -15,10 +16,18 @@ function ProtectedRoute({
   redirectTo,
   children,
 }: ProtectedRouteProps): ReactNode {
-  const authorizationStatus: AuthorizationStatus = useAppSelector((state) => state.authorizationStatus);
+  const authorizationStatus: AuthorizationStatus = useAppSelector((state) => state.user.authorizationStatus);
+
+  if (authorizationStatus === AuthorizationStatus.Unknown) {
+    return (
+      <main className="page__main container">
+        <Loader label="Checking your session..." />
+      </main>
+    );
+  }
 
   return restrictedFor === authorizationStatus ? (
-    <Navigate to={redirectTo} />
+    <Navigate to={redirectTo} replace />
   ) : (
     children
   );

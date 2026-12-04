@@ -12,7 +12,7 @@ function RootLayout(): ReactElement {
   const isMainPage: boolean = route === AppRoute.Root;
   const isLoginPage: boolean = route === AppRoute.Login;
   const isFavoritesPage: boolean = route === AppRoute.Favorites;
-  const favoritesCount: number = useAppSelector((state) => state.favorites.length);
+  const favoritesCount: number = useAppSelector((state) => state.favoritesRequest.offers.length);
 
   return (
     <div

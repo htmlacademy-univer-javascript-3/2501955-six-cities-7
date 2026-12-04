@@ -1,8 +1,13 @@
-import type { ReactElement } from 'react';
+import { useState, type ReactElement } from 'react';
 import { Link } from 'react-router-dom';
 import { AppRoute } from '../../../../../../enums/app-route';
+import { AuthorizationStatus } from '../../../../../../enums/authorization-status';
+import { RequestStatus } from '../../../../../../enums/request-status';
+import { useAppDispatch } from '../../../../../../hooks/use-app-dispatch';
 import { useAppSelector } from '../../../../../../hooks/use-app-selector';
-import { getIsAuthorized } from '../../../../../../store/selectors';
+import { logout } from '../../../../../../store/api-actions';
+import type { AppDispatch } from '../../../../../../types/app-state';
+import type { UserState } from '../../../../../../types/user-state';
 import Logo from '../../../../../logo/logo';
 
 type HeaderProps = {
@@ -16,45 +21,23 @@ function Header({
   isMainPage,
   isLoginPage,
 }: HeaderProps): ReactElement {
-  const isAuthorized: boolean = useAppSelector(getIsAuthorized);
+  const dispatch: AppDispatch = useAppDispatch();
+  const { authorizationStatus, email }: UserState = useAppSelector((state) => state.user);
+  const isAuthorized: boolean = authorizationStatus === AuthorizationStatus.Auth;
+  const shouldShowNavigation: boolean = !isLoginPage && authorizationStatus !== AuthorizationStatus.Unknown;
+  const [logoutStatus, setLogoutStatus] = useState<RequestStatus>(RequestStatus.Idle);
+  const isSigningOut: boolean = logoutStatus === RequestStatus.Pending;
 
-  const userInfo: ReactElement = isAuthorized ? (
-    <>
-      <span className="header__user-name user__name">
-        Oliver.conner@gmail.com
-      </span>
-      <span className="header__favorite-count">{favoritesCount}</span>
-    </>
-  ) : (
-    <span className="header__login">Sign in</span>
-  );
+  const handleSignOut = (): void => {
+    if (isSigningOut) {
+      return;
+    }
 
-  const profileLink: ReactElement = (
-    <Link
-      className="header__nav-link header__nav-link--profile"
-      to={isAuthorized ? AppRoute.Favorites : AppRoute.Login}
-    >
-      <div className="header__avatar-wrapper user__avatar-wrapper" />
-      {userInfo}
-    </Link>
-  );
-
-  const signOutLink: ReactElement | null = isAuthorized ? (
-    <li className="header__nav-item">
-      <Link className="header__nav-link" to={AppRoute.Root}>
-        <span className="header__signout">Sign out</span>
-      </Link>
-    </li>
-  ) : null;
-
-  const navigation: ReactElement | null = isLoginPage ? null : (
-    <nav className="header__nav">
-      <ul className="header__nav-list">
-        <li className="header__nav-item user">{profileLink}</li>
-        {signOutLink}
-      </ul>
-    </nav>
-  );
+    setLogoutStatus(RequestStatus.Pending);
+    void dispatch(logout()).then((result) => {
+      setLogoutStatus(logout.rejected.match(result) ? RequestStatus.Failed : RequestStatus.Idle);
+    });
+  };
 
   return (
     <header className="header">
@@ -63,7 +46,43 @@ function Header({
           <div className="header__left">
             <Logo withLink={!isMainPage} />
           </div>
-          {navigation}
+          {shouldShowNavigation && (
+            <nav className="header__nav">
+              <ul className="header__nav-list">
+                <li className="header__nav-item user">
+                  <Link
+                    className="header__nav-link header__nav-link--profile"
+                    to={isAuthorized ? AppRoute.Favorites : AppRoute.Login}
+                  >
+                    <div className="header__avatar-wrapper user__avatar-wrapper" />
+                    {isAuthorized ? (
+                      <>
+                        <span className="header__user-name user__name">{email ?? 'Favorites'}</span>
+                        <span className="header__favorite-count">{favoritesCount}</span>
+                      </>
+                    ) : (
+                      <span className="header__login">Sign in</span>
+                    )}
+                  </Link>
+                </li>
+                {isAuthorized && (
+                  <li className="header__nav-item">
+                    <button
+                      className="header__nav-link button"
+                      type="button"
+                      onClick={handleSignOut}
+                      disabled={isSigningOut}
+                    >
+                      <span className="header__signout">Sign out</span>
+                    </button>
+                  </li>
+                )}
+              </ul>
+              {isAuthorized && logoutStatus === RequestStatus.Failed && (
+                <p role="alert">Could not sign out. Please try again</p>
+              )}
+            </nav>
+          )}
         </div>
       </div>
     </header>
