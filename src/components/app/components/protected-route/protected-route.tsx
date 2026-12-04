@@ -16,7 +16,7 @@ function ProtectedRoute({
   redirectTo,
   children,
 }: ProtectedRouteProps): ReactNode {
-  const authorizationStatus: AuthorizationStatus = useAppSelector((state) => state.authorizationStatus);
+  const authorizationStatus: AuthorizationStatus = useAppSelector((state) => state.user.authorizationStatus);
 
   if (authorizationStatus === AuthorizationStatus.Unknown) {
     return (

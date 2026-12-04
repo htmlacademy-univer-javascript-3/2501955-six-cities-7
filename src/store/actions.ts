@@ -4,11 +4,11 @@ import {
 } from '@reduxjs/toolkit';
 import { ActionNamespace } from '../enums/action-namespace';
 import type { AppRoute } from '../enums/app-route';
-import type { AuthorizationStatus } from '../enums/authorization-status';
 import type { CityName } from '../enums/city-name';
 import type { Offer } from '../types/offer';
 import type { OfferPreview } from '../types/offer-preview';
 import type { OfferReview } from '../types/offer-review';
+import type { UserState } from '../types/user-state';
 
 type RequestPayload = {
   requestId: string;
@@ -60,6 +60,6 @@ export const dropCurrentOffer: ActionCreatorWithPayload<string> = createAction<s
   `${ActionNamespace.CurrentOffer}/drop`,
 );
 
-export const setAuthorizationStatus: ActionCreatorWithPayload<AuthorizationStatus> = createAction<AuthorizationStatus>(
-  `${ActionNamespace.User}/setAuthorizationStatus`,
+export const setUser: ActionCreatorWithPayload<UserState> = createAction<UserState>(
+  `${ActionNamespace.User}/set`,
 );

@@ -4,7 +4,7 @@ import { RequestStatus } from '../enums/request-status';
 import type { AppState } from '../types/app-state';
 import type { OfferPreview } from '../types/offer-preview';
 
-export const getIsAuthorized = ({ authorizationStatus }: AppState): boolean => authorizationStatus === AuthorizationStatus.Auth;
+export const getIsAuthorized = (state: AppState): boolean => state.user.authorizationStatus === AuthorizationStatus.Auth;
 export const getIsFavoritesEmpty = ({ favoritesRequest }: AppState): boolean =>
   favoritesRequest.status === RequestStatus.Succeeded &&
   !favoritesRequest.offers.length;
