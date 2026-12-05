@@ -6,7 +6,7 @@ import {
   type FormEvent,
 } from 'react';
 import { useAppDispatch } from '../../../../hooks/use-app-dispatch';
-import { postReview } from '../../../../store/api-actions';
+import { postReview } from '../../../../store/current-offer/api-actions';
 import type { AppDispatch } from '../../../../types/app-state';
 import type { OfferQuery } from '../../../../types/offer-query';
 import { OFFER_REVIEW_MAX_COMMENT_LENGTH, OFFER_REVIEW_MIN_COMMENT_LENGTH } from './constants/offer-review-comment-length';

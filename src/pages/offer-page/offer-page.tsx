@@ -4,8 +4,9 @@ import { Helmet } from 'react-helmet-async';
 import { useParams } from 'react-router-dom';
 import { RequestStatus } from '../../enums/request-status';
 import { useAppSelector } from '../../hooks/use-app-selector';
-import { getIsAuthorized } from '../../store/selectors';
-import type { CurrentOfferRequest } from '../../types/current-offer-request';
+import { getCurrentOfferProcess, getDisplayedNearOffers, getDisplayedReviews } from '../../store/current-offer/selectors';
+import { getIsAuthorized } from '../../store/user/selectors';
+import type { CurrentOfferProcess } from '../../types/current-offer-process';
 import type { OfferPreview } from '../../types/offer-preview';
 import type { OfferReview } from '../../types/offer-review';
 import { addPluralEnding } from '../../utils/add-plural-ending';
@@ -19,20 +20,19 @@ import OfferRatingStars from '../../components/offer-rating-stars/offer-rating-s
 import OfferPageReview from './components/offer-page-review/offer-page-review';
 import OfferPageReviewForm from './components/offer-page-review-form/offer-page-review-form';
 
-const NEAR_OFFERS_LIMIT: number = 3;
-const REVIEWS_LIMIT: number = 10;
-
 function OfferPage(): ReactElement {
   const { id } = useParams();
   const isAuthorized: boolean = useAppSelector(getIsAuthorized);
-  const request: CurrentOfferRequest | null = useAppSelector((state) => state.currentOfferRequest);
+  const offerProcess: CurrentOfferProcess | null = useAppSelector(getCurrentOfferProcess);
+  const displayedNearOffers: OfferPreview[] = useAppSelector(getDisplayedNearOffers);
+  const displayedReviews: OfferReview[] = useAppSelector(getDisplayedReviews);
 
   useOfferPageRequests(id);
 
-  const isLoading: boolean = !request || request.offerId !== id || request.status === RequestStatus.Pending;
+  const isLoading: boolean = !offerProcess || offerProcess.offerId !== id || offerProcess.status === RequestStatus.Pending;
   let content: ReactElement;
 
-  if (isLoading || !request?.offer) {
+  if (isLoading || !offerProcess?.offer) {
     content = (
       <div className="container">
         {isLoading ? (
@@ -43,11 +43,7 @@ function OfferPage(): ReactElement {
       </div>
     );
   } else {
-    const { offer, requestId, nearOffersStatus, reviews, reviewsStatus, nearOffers }: CurrentOfferRequest = request;
-    const displayedNearOffers: OfferPreview[] = nearOffers.slice(0, NEAR_OFFERS_LIMIT);
-    const displayedReviews: OfferReview[] = [...reviews]
-      .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
-      .slice(0, REVIEWS_LIMIT);
+    const { offer, requestId, nearOffersStatus, reviews, reviewsStatus }: CurrentOfferProcess = offerProcess;
 
     content = (
       <>

@@ -3,6 +3,7 @@ import type { ReactElement } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { AppRoute } from '../../../../enums/app-route';
 import { useAppSelector } from '../../../../hooks/use-app-selector';
+import { getFavoritesCount } from '../../../../store/favorites/selectors';
 import { isAppRoute } from '../../../../utils/is-app-route';
 import Header from './components/header/header';
 
@@ -12,7 +13,7 @@ function RootLayout(): ReactElement {
   const isMainPage: boolean = route === AppRoute.Root;
   const isLoginPage: boolean = route === AppRoute.Login;
   const isFavoritesPage: boolean = route === AppRoute.Favorites;
-  const favoritesCount: number = useAppSelector((state) => state.favoritesRequest.offers.length);
+  const favoritesCount: number = useAppSelector(getFavoritesCount);
 
   return (
     <div

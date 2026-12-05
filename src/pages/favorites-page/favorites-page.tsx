@@ -4,18 +4,16 @@ import { Helmet } from 'react-helmet-async';
 import type { CityName } from '../../enums/city-name';
 import { RequestStatus } from '../../enums/request-status';
 import { useAppSelector } from '../../hooks/use-app-selector';
-import { getIsFavoritesEmpty } from '../../store/selectors';
-import type { FavoritesRequest } from '../../types/favorites-request';
-import type { OffersByCity } from './types/offers-by-city';
-import { mapOffersByCity } from './utils/map-offers-by-city';
+import { getFavoritesByCity, getFavoritesStatus, getIsFavoritesEmpty, type OffersByCity } from '../../store/favorites/selectors';
 import Loader from '../../components/loader/loader';
 import Logo from '../../components/logo/logo';
 import FavoritesPageEmptyState from './components/favorites-page-empty-state.tsx/favorites-page-empty-state';
 import FavoritesPageLocationItem from './components/favorites-page-location-item/favorites-page-location-item';
 
 function FavoritesPage(): ReactElement {
-  const { offers, status }: FavoritesRequest = useAppSelector((state) => state.favoritesRequest);
+  const status: RequestStatus = useAppSelector(getFavoritesStatus);
   const isEmpty: boolean = useAppSelector(getIsFavoritesEmpty);
+  const offersByCity: OffersByCity = useAppSelector(getFavoritesByCity);
 
   let content: ReactElement;
 
@@ -29,7 +27,6 @@ function FavoritesPage(): ReactElement {
         break;
       }
 
-      const offersByCity: OffersByCity = mapOffersByCity(offers);
       content = (
         <section className="favorites">
           <h1 className="favorites__title">Saved listing</h1>

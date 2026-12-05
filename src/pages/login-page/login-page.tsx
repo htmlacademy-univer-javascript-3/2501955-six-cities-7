@@ -4,8 +4,8 @@ import { Link } from 'react-router-dom';
 import { AppRoute } from '../../enums/app-route';
 import type { CityName } from '../../enums/city-name';
 import { useAppDispatch } from '../../hooks/use-app-dispatch';
-import { setCurrentCity } from '../../store/actions';
-import { login } from '../../store/api-actions';
+import { setCurrentCity } from '../../store/app/app';
+import { login } from '../../store/user/api-actions';
 import type { AppDispatch } from '../../types/app-state';
 import { getRandomCity } from './utils/get-random-city';
 

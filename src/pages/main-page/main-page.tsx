@@ -6,8 +6,9 @@ import { RequestStatus } from '../../enums/request-status';
 import { useAppDispatch } from '../../hooks/use-app-dispatch';
 import { useAppSelector } from '../../hooks/use-app-selector';
 import type { OfferPreview } from '../../types/offer-preview';
-import { setCurrentCity } from '../../store/actions';
-import { getCurrentCityOfferPreviews } from '../../store/selectors';
+import { setCurrentCity } from '../../store/app/app';
+import { getCurrentCity } from '../../store/app/selectors';
+import { getCurrentCityOfferPreviews, getOffersStatus } from '../../store/offers/selectors';
 import Loader from '../../components/loader/loader';
 import Map from '../../components/map/map';
 import MainPageEmptyState from './components/main-page-empty-state/main-page-empty-state';
@@ -18,10 +19,10 @@ function MainPage(): ReactElement {
   const [hoveredOfferId, setHoveredOfferId] = useState<string | null>(null);
   const dispatch = useAppDispatch();
 
-  const activeTab: CityName = useAppSelector((state) => state.currentCity);
+  const activeTab: CityName = useAppSelector(getCurrentCity);
   const activeTabOffers: OfferPreview[] = useAppSelector(getCurrentCityOfferPreviews);
   const [firstOffer] = activeTabOffers;
-  const offersStatus: RequestStatus = useAppSelector((state) => state.offersRequest.status);
+  const offersStatus: RequestStatus = useAppSelector(getOffersStatus);
 
   const handleTabChange = (cityName: CityName): void => {
     setHoveredOfferId(null);
