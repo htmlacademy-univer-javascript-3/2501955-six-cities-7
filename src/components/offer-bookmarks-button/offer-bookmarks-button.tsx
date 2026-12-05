@@ -20,7 +20,7 @@ function OfferBookmarksButton({
 
   const isAuthorized: boolean = useAppSelector(getIsAuthorized);
   const navigate = useNavigate();
-  const toggleInBookmarksState = (): void => {
+  const handleBookmarkClick = (): void => {
     if (!isAuthorized) {
       navigate(AppRoute.Login);
 
@@ -38,7 +38,7 @@ function OfferBookmarksButton({
         [layoutVariant.activeClassName]: isInBookmarks,
       })}
       type="button"
-      onClick={toggleInBookmarksState}
+      onClick={handleBookmarkClick}
     >
       <svg
         className={layoutVariant.iconClassName}

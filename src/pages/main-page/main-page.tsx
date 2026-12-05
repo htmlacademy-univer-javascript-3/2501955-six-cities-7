@@ -1,10 +1,11 @@
 import classNames from 'classnames';
-import { useState, type ReactElement } from 'react';
+import { useCallback, useMemo, useState, type ReactElement } from 'react';
 import { Helmet } from 'react-helmet-async';
 import type { CityName } from '../../enums/city-name';
 import { RequestStatus } from '../../enums/request-status';
 import { useAppDispatch } from '../../hooks/use-app-dispatch';
 import { useAppSelector } from '../../hooks/use-app-selector';
+import type { MapPoint } from '../../types/map-point';
 import type { OfferPreview } from '../../types/offer-preview';
 import { setCurrentCity } from '../../store/app/app';
 import { getCurrentCity } from '../../store/app/selectors';
@@ -23,13 +24,17 @@ function MainPage(): ReactElement {
   const activeTabOffers: OfferPreview[] = useAppSelector(getCurrentCityOfferPreviews);
   const [firstOffer] = activeTabOffers;
   const offersStatus: RequestStatus = useAppSelector(getOffersStatus);
+  const points: MapPoint[] = useMemo(
+    () => activeTabOffers.map(({ id, location }) => ({ id, ...location })),
+    [activeTabOffers],
+  );
 
-  const handleTabChange = (cityName: CityName): void => {
+  const handleTabChange = useCallback((cityName: CityName): void => {
     setHoveredOfferId(null);
     dispatch(setCurrentCity(cityName));
-  };
+  }, [dispatch]);
 
-  let isEmpty: boolean = false;
+  const isEmpty: boolean = offersStatus === RequestStatus.Succeeded && !firstOffer;
   let placesContent: ReactElement | null = null;
   let mapContent: ReactElement | null = null;
 
@@ -42,7 +47,6 @@ function MainPage(): ReactElement {
       break;
     case RequestStatus.Succeeded:
       if (!firstOffer) {
-        isEmpty = true;
         placesContent = <MainPageEmptyState currentCity={activeTab} />;
         break;
       }
@@ -57,10 +61,7 @@ function MainPage(): ReactElement {
       mapContent = (
         <Map
           center={firstOffer.city.location}
-          points={activeTabOffers.map((offer) => ({
-            id: offer.id,
-            ...offer.location
-          }))}
+          points={points}
           activePointId={hoveredOfferId}
         />
       );

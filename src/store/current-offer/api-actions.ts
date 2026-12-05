@@ -12,7 +12,7 @@ import type { OfferQuery } from '../../types/offer-query';
 import type { OfferReview } from '../../types/offer-review';
 import type { PostReviewQuery } from '../../types/post-review-query';
 import { redirectToRoute } from '../app/actions';
-import { getCurrentOfferProcess } from './selectors';
+import { getCurrentOfferRequestId } from './selectors';
 
 export const fetchCurrentOffer = createAsyncThunk<Offer, string, APIThunkConfig>(
   `${ActionNamespace.CurrentOffer}/fetchOffer`,
@@ -25,7 +25,7 @@ export const fetchCurrentOffer = createAsyncThunk<Offer, string, APIThunkConfig>
     } catch (error) {
       const isNotFound: boolean = isAxiosError(error) && error.response?.status === Number(StatusCodes.NOT_FOUND);
       const isCurrentRequest: boolean = !signal.aborted
-        && getCurrentOfferProcess(getState())?.requestId === requestId
+        && getCurrentOfferRequestId(getState()) === requestId
         && browserHistory.location.key === locationKey;
 
       if (isNotFound && isCurrentRequest) {
