@@ -22,6 +22,9 @@ type LoadNearOffersPayload = RequestPayload & {
 type LoadReviewsPayload = RequestPayload & {
   reviews: OfferReview[];
 };
+type AddReviewPayload = RequestPayload & {
+  review: OfferReview;
+};
 type LoadFavoritesPayload = RequestPayload & {
   offers: OfferPreview[];
 };
@@ -49,6 +52,9 @@ export const loadNearOffers: ActionCreatorWithPayload<LoadNearOffersPayload> = c
 );
 export const loadReviews: ActionCreatorWithPayload<LoadReviewsPayload> = createAction<LoadReviewsPayload>(
   `${ActionNamespace.CurrentOffer}/loadReviews`,
+);
+export const addReview: ActionCreatorWithPayload<AddReviewPayload> = createAction<AddReviewPayload>(
+  `${ActionNamespace.CurrentOffer}/addReview`,
 );
 export const dropCurrentOffer: ActionCreatorWithPayload<string> = createAction<string>(
   `${ActionNamespace.CurrentOffer}/drop`,

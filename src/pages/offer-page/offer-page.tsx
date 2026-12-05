@@ -43,7 +43,7 @@ function OfferPage(): ReactElement {
       </div>
     );
   } else {
-    const { offer, nearOffersStatus, reviews, reviewsStatus, nearOffers }: CurrentOfferRequest = request;
+    const { offer, requestId, nearOffersStatus, reviews, reviewsStatus, nearOffers }: CurrentOfferRequest = request;
     const displayedNearOffers: OfferPreview[] = nearOffers.slice(0, NEAR_OFFERS_LIMIT);
     const displayedReviews: OfferReview[] = [...reviews]
       .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
@@ -156,7 +156,9 @@ function OfferPage(): ReactElement {
                     <OfferPageReview key={review.id} review={review} />
                   ))}
                 </ul>
-                {isAuthorized && <OfferPageReviewForm />}
+                {isAuthorized && (
+                  <OfferPageReviewForm offerId={offer.id} requestId={requestId} />
+                )}
               </section>
             </div>
           </div>
