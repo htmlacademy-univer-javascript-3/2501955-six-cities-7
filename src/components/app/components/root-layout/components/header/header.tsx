@@ -1,43 +1,28 @@
-import { useState, type ReactElement } from 'react';
+import type { ReactElement } from 'react';
 import { Link } from 'react-router-dom';
 import { AppRoute } from '../../../../../../enums/app-route';
 import { AuthorizationStatus } from '../../../../../../enums/authorization-status';
-import { RequestStatus } from '../../../../../../enums/request-status';
-import { useAppDispatch } from '../../../../../../hooks/use-app-dispatch';
 import { useAppSelector } from '../../../../../../hooks/use-app-selector';
-import { logout } from '../../../../../../store/api-actions';
-import type { AppDispatch } from '../../../../../../types/app-state';
+import { getFavoritesCount } from '../../../../../../store/favorites/selectors';
+import { getUser } from '../../../../../../store/user/selectors';
 import type { UserState } from '../../../../../../types/user-state';
+import { useSignOut } from './hooks/use-sign-out';
 import Logo from '../../../../../logo/logo';
 
 type HeaderProps = {
-  favoritesCount: number;
   isMainPage: boolean;
   isLoginPage: boolean;
 };
 
 function Header({
-  favoritesCount,
   isMainPage,
   isLoginPage,
 }: HeaderProps): ReactElement {
-  const dispatch: AppDispatch = useAppDispatch();
-  const { authorizationStatus, email }: UserState = useAppSelector((state) => state.user);
+  const favoritesCount: number = useAppSelector(getFavoritesCount);
+  const { authorizationStatus, email }: UserState = useAppSelector(getUser);
   const isAuthorized: boolean = authorizationStatus === AuthorizationStatus.Auth;
   const shouldShowNavigation: boolean = !isLoginPage && authorizationStatus !== AuthorizationStatus.Unknown;
-  const [logoutStatus, setLogoutStatus] = useState<RequestStatus>(RequestStatus.Idle);
-  const isSigningOut: boolean = logoutStatus === RequestStatus.Pending;
-
-  const handleSignOut = (): void => {
-    if (isSigningOut) {
-      return;
-    }
-
-    setLogoutStatus(RequestStatus.Pending);
-    void dispatch(logout()).then((result) => {
-      setLogoutStatus(logout.rejected.match(result) ? RequestStatus.Failed : RequestStatus.Idle);
-    });
-  };
+  const { isSigningOut, hasSignOutError, handleSignOut } = useSignOut();
 
   return (
     <header className="header">
@@ -78,7 +63,7 @@ function Header({
                   </li>
                 )}
               </ul>
-              {isAuthorized && logoutStatus === RequestStatus.Failed && (
+              {isAuthorized && hasSignOutError && (
                 <p role="alert">Could not sign out. Please try again</p>
               )}
             </nav>

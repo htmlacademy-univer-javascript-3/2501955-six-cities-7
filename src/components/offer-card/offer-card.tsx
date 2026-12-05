@@ -10,7 +10,7 @@ import OfferRatingStars from '../offer-rating-stars/offer-rating-stars';
 import OfferBookmarksButton from '../offer-bookmarks-button/offer-bookmarks-button';
 
 type OfferCardProps = {
-  offer: Omit<OfferPreview, 'city' | 'location'>;
+  offer: Omit<OfferPreview, 'city' | 'location' | 'isFavorite'>;
   layoutVariant?: OfferCardLayoutVariantType;
   onMouseEnter?: () => void;
   onMouseLeave?: () => void;
@@ -28,7 +28,6 @@ function OfferCard({
     id,
     previewImage,
     price,
-    isFavorite,
     rating,
     title,
     type,
@@ -64,7 +63,7 @@ function OfferCard({
             <b className="place-card__price-value">&euro;{price}</b>
             <span className="place-card__price-text">&#47;&nbsp;night</span>
           </div>
-          <OfferBookmarksButton isActive={isFavorite} />
+          <OfferBookmarksButton offerId={id} />
         </div>
         <div className="place-card__rating rating">
           <OfferRatingStars rating={rating} />

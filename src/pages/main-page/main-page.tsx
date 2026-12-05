@@ -1,13 +1,8 @@
 import classNames from 'classnames';
-import { useState, type ReactElement } from 'react';
+import type { ReactElement } from 'react';
 import { Helmet } from 'react-helmet-async';
-import type { CityName } from '../../enums/city-name';
 import { RequestStatus } from '../../enums/request-status';
-import { useAppDispatch } from '../../hooks/use-app-dispatch';
-import { useAppSelector } from '../../hooks/use-app-selector';
-import type { OfferPreview } from '../../types/offer-preview';
-import { setCurrentCity } from '../../store/actions';
-import { getCurrentCityOfferPreviews } from '../../store/selectors';
+import { useMainPageOffers } from './hooks/use-main-page-offers';
 import Loader from '../../components/loader/loader';
 import Map from '../../components/map/map';
 import MainPageEmptyState from './components/main-page-empty-state/main-page-empty-state';
@@ -15,20 +10,18 @@ import MainPageOffersList from './components/main-page-offers-list/main-page-off
 import MainPageTabs from './components/main-page-tabs/main-page-tabs';
 
 function MainPage(): ReactElement {
-  const [hoveredOfferId, setHoveredOfferId] = useState<string | null>(null);
-  const dispatch = useAppDispatch();
-
-  const activeTab: CityName = useAppSelector((state) => state.currentCity);
-  const activeTabOffers: OfferPreview[] = useAppSelector(getCurrentCityOfferPreviews);
+  const {
+    activeTab,
+    activeTabOffers,
+    offersStatus,
+    points,
+    hoveredOfferId,
+    handleTabChange,
+    handleOfferHover,
+  } = useMainPageOffers();
   const [firstOffer] = activeTabOffers;
-  const offersStatus: RequestStatus = useAppSelector((state) => state.offersRequest.status);
 
-  const handleTabChange = (cityName: CityName): void => {
-    setHoveredOfferId(null);
-    dispatch(setCurrentCity(cityName));
-  };
-
-  let isEmpty: boolean = false;
+  const isEmpty: boolean = offersStatus === RequestStatus.Succeeded && !firstOffer;
   let placesContent: ReactElement | null = null;
   let mapContent: ReactElement | null = null;
 
@@ -41,7 +34,6 @@ function MainPage(): ReactElement {
       break;
     case RequestStatus.Succeeded:
       if (!firstOffer) {
-        isEmpty = true;
         placesContent = <MainPageEmptyState currentCity={activeTab} />;
         break;
       }
@@ -50,16 +42,13 @@ function MainPage(): ReactElement {
         <MainPageOffersList
           offers={activeTabOffers}
           offersCityName={activeTab}
-          onOfferHover={setHoveredOfferId}
+          onOfferHover={handleOfferHover}
         />
       );
       mapContent = (
         <Map
           center={firstOffer.city.location}
-          points={activeTabOffers.map((offer) => ({
-            id: offer.id,
-            ...offer.location
-          }))}
+          points={points}
           activePointId={hoveredOfferId}
         />
       );
