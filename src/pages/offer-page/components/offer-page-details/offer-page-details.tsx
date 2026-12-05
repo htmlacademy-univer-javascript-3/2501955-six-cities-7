@@ -33,7 +33,7 @@ function OfferPageDetails({ offer, children }: OfferPageDetailsProps): ReactElem
           )}
           <div className="offer__name-wrapper">
             <h1 className="offer__name">{offer.title}</h1>
-            <OfferBookmarksButton isActive={offer.isFavorite} isFullSize />
+            <OfferBookmarksButton offerId={offer.id} isFullSize />
           </div>
           <div className="offer__rating rating">
             <OfferRatingStars rating={offer.rating} layoutVariant="offer" />
