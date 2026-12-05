@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { AppRoute } from '../../../../enums/app-route';
 import type { CityName } from '../../../../enums/city-name';
 import { useAppDispatch } from '../../../../hooks/use-app-dispatch';
-import { setCurrentCity } from '../../../../store/actions';
+import { setCurrentCity } from '../../../../store/app/app';
 import type { OfferPreview } from '../../../../types/offer-preview';
 import OfferCard from '../../../../components/offer-card/offer-card';
 

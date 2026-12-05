@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useAppDispatch } from '../../../hooks/use-app-dispatch';
-import { dropCurrentOffer } from '../../../store/actions';
-import { fetchCurrentOffer, fetchNearOffers, fetchReviews } from '../../../store/api-actions';
+import { fetchCurrentOffer, fetchNearOffers, fetchReviews } from '../../../store/current-offer/api-actions';
+import { dropCurrentOffer } from '../../../store/current-offer/current-offer';
 import type { AppDispatch } from '../../../types/app-state';
 import type { OfferQuery } from '../../../types/offer-query';
 

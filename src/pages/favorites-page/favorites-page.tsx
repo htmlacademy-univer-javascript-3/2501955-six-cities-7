@@ -1,21 +1,19 @@
 import classNames from 'classnames';
 import type { ReactElement } from 'react';
 import { Helmet } from 'react-helmet-async';
-import type { CityName } from '../../enums/city-name';
 import { RequestStatus } from '../../enums/request-status';
 import { useAppSelector } from '../../hooks/use-app-selector';
-import { getIsFavoritesEmpty } from '../../store/selectors';
-import type { FavoritesRequest } from '../../types/favorites-request';
-import type { OffersByCity } from './types/offers-by-city';
-import { mapOffersByCity } from './utils/map-offers-by-city';
+import { getFavoritesByCity, getFavoritesStatus, getIsFavoritesEmpty } from '../../store/favorites/selectors';
+import type { FavoriteOfferGroup } from '../../types/favorite-offer-group';
 import Loader from '../../components/loader/loader';
 import Logo from '../../components/logo/logo';
-import FavoritesPageEmptyState from './components/favorites-page-empty-state.tsx/favorites-page-empty-state';
+import FavoritesPageEmptyState from './components/favorites-page-empty-state/favorites-page-empty-state';
 import FavoritesPageLocationItem from './components/favorites-page-location-item/favorites-page-location-item';
 
 function FavoritesPage(): ReactElement {
-  const { offers, status }: FavoritesRequest = useAppSelector((state) => state.favoritesRequest);
+  const status: RequestStatus = useAppSelector(getFavoritesStatus);
   const isEmpty: boolean = useAppSelector(getIsFavoritesEmpty);
+  const offersByCity: FavoriteOfferGroup[] = useAppSelector(getFavoritesByCity);
 
   let content: ReactElement;
 
@@ -29,16 +27,15 @@ function FavoritesPage(): ReactElement {
         break;
       }
 
-      const offersByCity: OffersByCity = mapOffersByCity(offers);
       content = (
         <section className="favorites">
           <h1 className="favorites__title">Saved listing</h1>
           <ul className="favorites__list">
-            {Object.entries(offersByCity).map(([cityName, cityOffers]) => (
+            {offersByCity.map(({ cityName, offers }) => (
               <FavoritesPageLocationItem
                 key={cityName}
-                cityName={cityName as CityName}
-                offers={cityOffers}
+                cityName={cityName}
+                offers={offers}
               />
             ))}
           </ul>
@@ -46,7 +43,8 @@ function FavoritesPage(): ReactElement {
       );
       break;
     }
-    default:
+    case RequestStatus.Idle:
+    case RequestStatus.Pending:
       content = <Loader label="Loading favorites..." />;
   }
 

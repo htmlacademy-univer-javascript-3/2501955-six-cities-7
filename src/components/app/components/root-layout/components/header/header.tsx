@@ -5,24 +5,25 @@ import { AuthorizationStatus } from '../../../../../../enums/authorization-statu
 import { RequestStatus } from '../../../../../../enums/request-status';
 import { useAppDispatch } from '../../../../../../hooks/use-app-dispatch';
 import { useAppSelector } from '../../../../../../hooks/use-app-selector';
-import { logout } from '../../../../../../store/api-actions';
+import { getFavoritesCount } from '../../../../../../store/favorites/selectors';
+import { logout } from '../../../../../../store/user/api-actions';
+import { getUser } from '../../../../../../store/user/selectors';
 import type { AppDispatch } from '../../../../../../types/app-state';
 import type { UserState } from '../../../../../../types/user-state';
 import Logo from '../../../../../logo/logo';
 
 type HeaderProps = {
-  favoritesCount: number;
   isMainPage: boolean;
   isLoginPage: boolean;
 };
 
 function Header({
-  favoritesCount,
   isMainPage,
   isLoginPage,
 }: HeaderProps): ReactElement {
   const dispatch: AppDispatch = useAppDispatch();
-  const { authorizationStatus, email }: UserState = useAppSelector((state) => state.user);
+  const favoritesCount: number = useAppSelector(getFavoritesCount);
+  const { authorizationStatus, email }: UserState = useAppSelector(getUser);
   const isAuthorized: boolean = authorizationStatus === AuthorizationStatus.Auth;
   const shouldShowNavigation: boolean = !isLoginPage && authorizationStatus !== AuthorizationStatus.Unknown;
   const [logoutStatus, setLogoutStatus] = useState<RequestStatus>(RequestStatus.Idle);

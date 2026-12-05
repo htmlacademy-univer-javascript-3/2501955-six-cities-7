@@ -3,6 +3,7 @@ import { Navigate } from 'react-router-dom';
 import { AuthorizationStatus } from '../../../../enums/authorization-status';
 import type { AppRoute } from '../../../../enums/app-route';
 import { useAppSelector } from '../../../../hooks/use-app-selector';
+import { getAuthorizationStatus } from '../../../../store/user/selectors';
 import Loader from '../../../loader/loader';
 
 type ProtectedRouteProps = {
@@ -16,7 +17,7 @@ function ProtectedRoute({
   redirectTo,
   children,
 }: ProtectedRouteProps): ReactNode {
-  const authorizationStatus: AuthorizationStatus = useAppSelector((state) => state.user.authorizationStatus);
+  const authorizationStatus: AuthorizationStatus = useAppSelector(getAuthorizationStatus);
 
   if (authorizationStatus === AuthorizationStatus.Unknown) {
     return (

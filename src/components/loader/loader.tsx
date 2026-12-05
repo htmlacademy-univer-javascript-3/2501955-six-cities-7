@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react';
-import './loader.module.css';
+import styles from './loader.module.css';
 
 type LoaderProps = {
   label: string;
@@ -7,8 +7,8 @@ type LoaderProps = {
 
 function Loader({ label }: LoaderProps): ReactElement {
   return (
-    <div className="loader" role="status">
-      <span className="loader__spinner" aria-hidden="true" />
+    <div className={styles.loader} role="status">
+      <span className={styles.loader__spinner} aria-hidden="true" />
       <span>{label}</span>
     </div>
   );
