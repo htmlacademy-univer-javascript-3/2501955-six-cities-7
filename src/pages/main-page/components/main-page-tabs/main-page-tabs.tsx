@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import type { ReactElement } from 'react';
+import { memo, type ReactElement } from 'react';
 import { CityName } from '../../../../enums/city-name';
 
 type MainPageTabsProps = {
@@ -39,4 +39,6 @@ function MainPageTabs({
   );
 }
 
-export default MainPageTabs;
+const MemoizedMainPageTabs = memo(MainPageTabs);
+
+export default MemoizedMainPageTabs;

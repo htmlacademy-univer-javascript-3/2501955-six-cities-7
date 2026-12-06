@@ -3,7 +3,7 @@ import { useState, type ReactElement } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AppRoute } from '../../enums/app-route';
 import { useAppSelector } from '../../hooks/use-app-selector';
-import { getIsAuthorized } from '../../store/selectors';
+import { getIsAuthorized } from '../../store/user/selectors';
 import { OFFER_BOOKMARKS_BUTTON_LAYOUT_VARIANTS } from './constants/offer-bookmarks-button-layout-variants';
 import type { OfferBookmarksButtonLayoutVariant } from './types/offer-bookmarks-button-layout-variant';
 
@@ -20,7 +20,7 @@ function OfferBookmarksButton({
 
   const isAuthorized: boolean = useAppSelector(getIsAuthorized);
   const navigate = useNavigate();
-  const toggleInBookmarksState = (): void => {
+  const handleBookmarkClick = (): void => {
     if (!isAuthorized) {
       navigate(AppRoute.Login);
 
@@ -38,7 +38,7 @@ function OfferBookmarksButton({
         [layoutVariant.activeClassName]: isInBookmarks,
       })}
       type="button"
-      onClick={toggleInBookmarksState}
+      onClick={handleBookmarkClick}
     >
       <svg
         className={layoutVariant.iconClassName}

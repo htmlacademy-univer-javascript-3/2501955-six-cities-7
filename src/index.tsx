@@ -2,7 +2,8 @@ import { StrictMode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { Provider } from 'react-redux';
 import { store } from './store';
-import { checkAuthorizationStatus, fetchOffers } from './store/api-actions';
+import { fetchOffers } from './store/offers/api-actions';
+import { checkAuthorizationStatus } from './store/user/api-actions';
 import App from './components/app/app';
 
 store.dispatch(fetchOffers());

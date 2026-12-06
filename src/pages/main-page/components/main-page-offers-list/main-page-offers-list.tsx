@@ -1,7 +1,8 @@
-import { type ReactElement, useMemo, useState } from 'react';
+import { memo, type ReactElement, useMemo, useState } from 'react';
 import type { CityName } from '../../../../enums/city-name';
 import type { OfferPreview } from '../../../../types/offer-preview';
 import { addPluralEnding } from '../../../../utils/add-plural-ending';
+import { OFFER_COMPARATORS } from './constants/offer-comparators';
 import { OffersListSortState } from './enums/offers-list-sort-state';
 import OfferCard from '../../../../components/offer-card/offer-card';
 import OffersListSort from './components/offers-list-sort/offers-list-sort';
@@ -24,18 +25,7 @@ function MainPageOffersList({
       return offers;
     }
 
-    return [...offers].sort((a, b) => {
-      switch (activeSortState) {
-        case OffersListSortState.PriceLowToHigh:
-          return a.price - b.price;
-        case OffersListSortState.PriceHighToLow:
-          return b.price - a.price;
-        case OffersListSortState.TopRatedFirst:
-          return b.rating - a.rating;
-        default:
-          return 0;
-      }
-    });
+    return [...offers].sort(OFFER_COMPARATORS[activeSortState]);
   }, [activeSortState, offers]);
 
   return (
@@ -62,4 +52,6 @@ function MainPageOffersList({
   );
 }
 
-export default MainPageOffersList;
+const MemoizedMainPageOffersList = memo(MainPageOffersList);
+
+export default MemoizedMainPageOffersList;
