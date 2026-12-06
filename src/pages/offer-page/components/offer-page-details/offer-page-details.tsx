@@ -1,10 +1,10 @@
 import classNames from 'classnames';
 import type { PropsWithChildren, ReactElement } from 'react';
-import type { Offer } from '../../../../types/offer';
-import { addPluralEnding } from '../../../../utils/add-plural-ending';
-import { capitalize } from '../../../../utils/capitalize';
-import OfferBookmarksButton from '../../../../components/offer-bookmarks-button/offer-bookmarks-button';
-import OfferRatingStars from '../../../../components/offer-rating-stars/offer-rating-stars';
+import type { Offer } from '@six-cities/types/offer';
+import { addPluralEnding } from '@six-cities/utils/add-plural-ending';
+import { capitalize } from '@six-cities/utils/capitalize';
+import OfferBookmarksButton from '@six-cities/components/offer-bookmarks-button/offer-bookmarks-button';
+import OfferRatingStars from '@six-cities/components/offer-rating-stars/offer-rating-stars';
 
 type OfferPageDetailsProps = PropsWithChildren<{
   offer: Offer;

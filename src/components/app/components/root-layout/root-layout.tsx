@@ -1,9 +1,9 @@
 import classNames from 'classnames';
 import type { ReactElement } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { AppRoute } from '../../../../enums/app-route';
-import { useAppSelector } from '../../../../hooks/use-app-selector';
-import { getIsFavoritesEmpty } from '../../../../store/favorites/selectors';
+import { AppRoute } from '@six-cities/enums/app-route';
+import { useAppSelector } from '@six-cities/hooks/use-app-selector';
+import { getIsFavoritesEmpty } from '@six-cities/store/favorites/selectors';
 import Header from './components/header/header';
 
 function RootLayout(): ReactElement {

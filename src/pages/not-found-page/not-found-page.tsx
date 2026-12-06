@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
-import { AppRoute } from '../../enums/app-route';
+import { AppRoute } from '@six-cities/enums/app-route';
 
 function NotFoundPage(): ReactElement {
   return (

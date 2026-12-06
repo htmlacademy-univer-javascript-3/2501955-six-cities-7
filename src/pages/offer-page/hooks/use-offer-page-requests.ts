@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
-import { useAppDispatch } from '../../../hooks/use-app-dispatch';
-import { fetchCurrentOffer, fetchNearOffers, fetchReviews } from '../../../store/current-offer/api-actions';
-import { dropCurrentOffer } from '../../../store/current-offer/current-offer';
-import type { AppDispatch } from '../../../types/app-state';
-import type { OfferQuery } from '../../../types/offer-query';
+import { useAppDispatch } from '@six-cities/hooks/use-app-dispatch';
+import { fetchCurrentOffer, fetchNearOffers, fetchReviews } from '@six-cities/store/current-offer/api-actions';
+import { dropCurrentOffer } from '@six-cities/store/current-offer/current-offer';
+import type { AppDispatch } from '@six-cities/types/app-state';
+import type { OfferQuery } from '@six-cities/types/offer-query';
 
 type PendingOfferPageRequest = {
   requestId: string;

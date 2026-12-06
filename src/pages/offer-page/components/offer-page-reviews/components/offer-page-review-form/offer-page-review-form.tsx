@@ -1,5 +1,5 @@
 import { Fragment, type ReactElement } from 'react';
-import type { OfferQuery } from '../../../../../../types/offer-query';
+import type { OfferQuery } from '@six-cities/types/offer-query';
 import { OFFER_REVIEW_MAX_COMMENT_LENGTH, OFFER_REVIEW_MIN_COMMENT_LENGTH } from './constants/offer-review-comment-length';
 import { OFFER_REVIEW_FORM_CONTROL_MODELS } from './constants/offer-review-form-control-models';
 import { useOfferReviewForm } from './hooks/use-offer-review-form';

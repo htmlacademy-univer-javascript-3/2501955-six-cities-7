@@ -1,12 +1,12 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { isAxiosError } from 'axios';
 import { StatusCodes } from 'http-status-codes';
-import { ActionNamespace } from '../../enums/action-namespace';
-import { APIRoute } from '../../enums/api-route';
-import { dropAuthToken, saveAuthToken } from '../../services/auth-token';
-import type { APIThunkConfig } from '../../types/api-thunk-config';
-import type { AuthorizationData } from '../../types/authorization-data';
-import type { UserData } from '../../types/user-data';
+import { ActionNamespace } from '@six-cities/enums/action-namespace';
+import { APIRoute } from '@six-cities/enums/api-route';
+import { dropAuthToken, saveAuthToken } from '@six-cities/services/auth-token';
+import type { APIThunkConfig } from '@six-cities/types/api-thunk-config';
+import type { AuthorizationData } from '@six-cities/types/authorization-data';
+import type { UserData } from '@six-cities/types/user-data';
 
 export const checkAuthorizationStatus = createAsyncThunk<string, undefined, APIThunkConfig>(
   `${ActionNamespace.User}/checkAuthorizationStatus`,

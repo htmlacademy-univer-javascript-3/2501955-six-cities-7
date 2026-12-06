@@ -1,13 +1,13 @@
 import type { ReactElement } from 'react';
 import { Link } from 'react-router-dom';
-import { AppRoute } from '../../../../../../enums/app-route';
-import { AuthorizationStatus } from '../../../../../../enums/authorization-status';
-import { useAppSelector } from '../../../../../../hooks/use-app-selector';
-import { getFavoritesCount } from '../../../../../../store/favorites/selectors';
-import { getUser } from '../../../../../../store/user/selectors';
-import type { UserState } from '../../../../../../types/user-state';
+import { AppRoute } from '@six-cities/enums/app-route';
+import { AuthorizationStatus } from '@six-cities/enums/authorization-status';
+import { useAppSelector } from '@six-cities/hooks/use-app-selector';
+import { getFavoritesCount } from '@six-cities/store/favorites/selectors';
+import { getUser } from '@six-cities/store/user/selectors';
+import type { UserState } from '@six-cities/types/user-state';
 import { useSignOut } from './hooks/use-sign-out';
-import Logo from '../../../../../logo/logo';
+import Logo from '@six-cities/components/logo/logo';
 
 type HeaderProps = {
   isMainPage: boolean;

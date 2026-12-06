@@ -1,7 +1,7 @@
 import { createSelector } from '@reduxjs/toolkit';
-import type { RequestStatus } from '../../enums/request-status';
-import type { AppState } from '../../types/app-state';
-import type { OfferPreview } from '../../types/offer-preview';
+import type { RequestStatus } from '@six-cities/enums/request-status';
+import type { AppState } from '@six-cities/types/app-state';
+import type { OfferPreview } from '@six-cities/types/offer-preview';
 import { getCurrentCity } from '../app/selectors';
 
 const getOffers = (state: AppState): OfferPreview[] => state.offers.offers;

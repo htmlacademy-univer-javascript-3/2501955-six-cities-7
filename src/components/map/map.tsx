@@ -1,13 +1,13 @@
 import type { Map as LeafletMap } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { memo, useRef, type ReactElement, type RefObject } from 'react';
-import type { MapPoint } from '../../types/map-point';
-import type { OfferLocation } from '../../types/offer-location';
+import type { MapPoint } from '@six-cities/types/map-point';
+import type { OfferLocation } from '@six-cities/types/offer-location';
 import { MAP_LAYOUT_VARIANTS } from './constants/map-layout-variants';
-import type { MapLayoutVariant } from './types/map-layout-variant';
-import type { MapLayoutVariantType } from './types/map-layout-variant-type';
 import { useMap } from './hooks/use-map';
 import { useMapMarkers } from './hooks/use-map-markers';
+import type { MapLayoutVariant } from './types/map-layout-variant';
+import type { MapLayoutVariantType } from './types/map-layout-variant-type';
 
 type MapProps = {
   center: OfferLocation;

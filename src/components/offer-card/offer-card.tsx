@@ -1,8 +1,8 @@
 import type { ReactElement } from 'react';
 import { Link } from 'react-router-dom';
-import { AppRoute } from '../../enums/app-route';
-import type { OfferPreview } from '../../types/offer-preview';
-import { capitalize } from '../../utils/capitalize';
+import { AppRoute } from '@six-cities/enums/app-route';
+import type { OfferPreview } from '@six-cities/types/offer-preview';
+import { capitalize } from '@six-cities/utils/capitalize';
 import { OFFER_CARD_LAYOUT_VARIANTS } from './constants/offer-card-layout-variants';
 import type { OfferCardLayoutVariant } from './types/offer-card-layout-variant';
 import type { OfferCardLayoutVariantType } from './types/offer-card-layout-variant-type';

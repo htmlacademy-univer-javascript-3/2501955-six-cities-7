@@ -1,4 +1,4 @@
-import type { CityName } from '../../enums/city-name';
-import type { AppState } from '../../types/app-state';
+import type { CityName } from '@six-cities/enums/city-name';
+import type { AppState } from '@six-cities/types/app-state';
 
 export const getCurrentCity = (state: AppState): CityName => state.app.currentCity;

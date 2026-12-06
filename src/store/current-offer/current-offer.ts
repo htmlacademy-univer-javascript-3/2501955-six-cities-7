@@ -1,8 +1,8 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import { ActionNamespace } from '../../enums/action-namespace';
-import { RequestStatus } from '../../enums/request-status';
-import type { CurrentOfferProcess } from '../../types/current-offer-process';
-import type { OfferReview } from '../../types/offer-review';
+import { ActionNamespace } from '@six-cities/enums/action-namespace';
+import { RequestStatus } from '@six-cities/enums/request-status';
+import type { CurrentOfferProcess } from '@six-cities/types/current-offer-process';
+import type { OfferReview } from '@six-cities/types/offer-review';
 import { fetchCurrentOffer, fetchNearOffers, fetchReviews, postReview } from './api-actions';
 
 export const currentOffer = createSlice({

@@ -1,6 +1,6 @@
 import classNames from 'classnames';
 import { memo, type ReactElement } from 'react';
-import { CityName } from '../../../../enums/city-name';
+import { CityName } from '@six-cities/enums/city-name';
 
 type MainPageTabsProps = {
   activeTab: CityName;

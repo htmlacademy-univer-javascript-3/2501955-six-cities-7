@@ -1,9 +1,9 @@
 import type { ReactElement } from 'react';
-import { RequestStatus } from '../../../../enums/request-status';
-import { useAppSelector } from '../../../../hooks/use-app-selector';
-import { getCurrentOfferRequestId, getDisplayedReviews, getReviewsCount, getReviewsStatus } from '../../../../store/current-offer/selectors';
-import { getIsAuthorized } from '../../../../store/user/selectors';
-import type { OfferReview } from '../../../../types/offer-review';
+import { RequestStatus } from '@six-cities/enums/request-status';
+import { useAppSelector } from '@six-cities/hooks/use-app-selector';
+import { getCurrentOfferRequestId, getDisplayedReviews, getReviewsCount, getReviewsStatus } from '@six-cities/store/current-offer/selectors';
+import { getIsAuthorized } from '@six-cities/store/user/selectors';
+import type { OfferReview } from '@six-cities/types/offer-review';
 import OfferPageReview from './components/offer-page-review/offer-page-review';
 import OfferPageReviewForm from './components/offer-page-review-form/offer-page-review-form';
 

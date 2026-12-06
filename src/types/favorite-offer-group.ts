@@ -1,4 +1,4 @@
-import type { CityName } from '../enums/city-name';
+import type { CityName } from '@six-cities/enums/city-name';
 import type { OfferPreview } from './offer-preview';
 
 export type FavoriteOfferGroup = {

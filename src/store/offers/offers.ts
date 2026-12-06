@@ -1,7 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { ActionNamespace } from '../../enums/action-namespace';
-import { RequestStatus } from '../../enums/request-status';
-import type { OffersRequest } from '../../types/offers-request';
+import { ActionNamespace } from '@six-cities/enums/action-namespace';
+import { RequestStatus } from '@six-cities/enums/request-status';
+import type { OffersRequest } from '@six-cities/types/offers-request';
 import { fetchOffers } from './api-actions';
 
 const initialState: OffersRequest = {

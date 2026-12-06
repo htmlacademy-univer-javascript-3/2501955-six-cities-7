@@ -1,6 +1,6 @@
 import leaflet, { type Map as LeafletMap } from 'leaflet';
 import { type RefObject, useEffect, useState } from 'react';
-import type { OfferLocation } from '../../../types/offer-location';
+import type { OfferLocation } from '@six-cities/types/offer-location';
 
 const MAP_TEMPLATE_URL: string = `https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=${import.meta.env.VITE_CARTO_CDN_API_KEY}`;
 const MAP_ATTRIBUTION: string = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>';

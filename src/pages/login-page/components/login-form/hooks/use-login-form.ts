@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent, type RefObject } from 'react';
-import { useAppDispatch } from '../../../../../hooks/use-app-dispatch';
-import { login } from '../../../../../store/user/api-actions';
-import type { AppDispatch } from '../../../../../types/app-state';
+import { useAppDispatch } from '@six-cities/hooks/use-app-dispatch';
+import { login } from '@six-cities/store/user/api-actions';
+import type { AppDispatch } from '@six-cities/types/app-state';
 
 const PASSWORD_LETTER_PATTERN: RegExp = /[A-Za-z]/;
 const PASSWORD_DIGIT_PATTERN: RegExp = /[0-9]/;

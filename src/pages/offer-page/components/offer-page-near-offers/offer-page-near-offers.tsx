@@ -1,9 +1,9 @@
 import type { ReactElement } from 'react';
-import { RequestStatus } from '../../../../enums/request-status';
-import { useAppSelector } from '../../../../hooks/use-app-selector';
-import { getDisplayedNearOffers, getNearOffersStatus } from '../../../../store/current-offer/selectors';
-import type { OfferPreview } from '../../../../types/offer-preview';
-import OfferCard from '../../../../components/offer-card/offer-card';
+import { RequestStatus } from '@six-cities/enums/request-status';
+import { useAppSelector } from '@six-cities/hooks/use-app-selector';
+import { getDisplayedNearOffers, getNearOffersStatus } from '@six-cities/store/current-offer/selectors';
+import type { OfferPreview } from '@six-cities/types/offer-preview';
+import OfferCard from '@six-cities/components/offer-card/offer-card';
 
 function OfferPageNearOffers(): ReactElement {
   const nearOffers: OfferPreview[] = useAppSelector(getDisplayedNearOffers);

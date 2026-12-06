@@ -1,11 +1,11 @@
 import { useState, type ReactElement } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
-import { AppRoute } from '../../enums/app-route';
-import type { CityName } from '../../enums/city-name';
-import { useAppDispatch } from '../../hooks/use-app-dispatch';
-import { setCurrentCity } from '../../store/app/app';
-import type { AppDispatch } from '../../types/app-state';
+import { AppRoute } from '@six-cities/enums/app-route';
+import type { CityName } from '@six-cities/enums/city-name';
+import { useAppDispatch } from '@six-cities/hooks/use-app-dispatch';
+import { setCurrentCity } from '@six-cities/store/app/app';
+import type { AppDispatch } from '@six-cities/types/app-state';
 import { getRandomCity } from './utils/get-random-city';
 import LoginForm from './components/login-form/login-form';
 

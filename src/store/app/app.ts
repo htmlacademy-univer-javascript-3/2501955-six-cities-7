@@ -1,6 +1,6 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import { ActionNamespace } from '../../enums/action-namespace';
-import { CityName } from '../../enums/city-name';
+import { ActionNamespace } from '@six-cities/enums/action-namespace';
+import { CityName } from '@six-cities/enums/city-name';
 
 type AppSliceState = {
   currentCity: CityName;

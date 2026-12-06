@@ -1,10 +1,10 @@
 import classNames from 'classnames';
 import type { ReactElement } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { RequestStatus } from '../../enums/request-status';
+import { RequestStatus } from '@six-cities/enums/request-status';
 import { useMainPageOffers } from './hooks/use-main-page-offers';
-import Loader from '../../components/loader/loader';
-import Map from '../../components/map/map';
+import Loader from '@six-cities/components/loader/loader';
+import Map from '@six-cities/components/map/map';
 import MainPageEmptyState from './components/main-page-empty-state/main-page-empty-state';
 import MainPageOffersList from './components/main-page-offers-list/main-page-offers-list';
 import MainPageTabs from './components/main-page-tabs/main-page-tabs';

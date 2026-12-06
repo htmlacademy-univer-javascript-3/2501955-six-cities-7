@@ -1,6 +1,6 @@
 import leaflet, { type Map as LeafletMap, type Marker as LeafletMarker } from 'leaflet';
 import { useEffect, useRef } from 'react';
-import type { MapPoint } from '../../../types/map-point';
+import type { MapPoint } from '@six-cities/types/map-point';
 import { MAP_ACTIVE_MARKER } from '../constants/map-active-marker';
 import { MAP_DEFAULT_MARKER } from '../constants/map-default-marker';
 

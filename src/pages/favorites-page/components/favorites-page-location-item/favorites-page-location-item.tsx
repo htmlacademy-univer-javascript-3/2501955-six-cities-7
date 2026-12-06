@@ -1,11 +1,11 @@
 import type { ReactElement } from 'react';
 import { Link } from 'react-router-dom';
-import { AppRoute } from '../../../../enums/app-route';
-import type { CityName } from '../../../../enums/city-name';
-import { useAppDispatch } from '../../../../hooks/use-app-dispatch';
-import { setCurrentCity } from '../../../../store/app/app';
-import type { OfferPreview } from '../../../../types/offer-preview';
-import OfferCard from '../../../../components/offer-card/offer-card';
+import { AppRoute } from '@six-cities/enums/app-route';
+import type { CityName } from '@six-cities/enums/city-name';
+import { useAppDispatch } from '@six-cities/hooks/use-app-dispatch';
+import { setCurrentCity } from '@six-cities/store/app/app';
+import type { OfferPreview } from '@six-cities/types/offer-preview';
+import OfferCard from '@six-cities/components/offer-card/offer-card';
 
 type FavoritesPageLocationItemProps = {
   cityName: CityName;

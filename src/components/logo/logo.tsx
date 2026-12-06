@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react';
 import { Link } from 'react-router-dom';
-import { AppRoute } from '../../enums/app-route';
+import { AppRoute } from '@six-cities/enums/app-route';
 import { LOGO_LAYOUT_VARIANTS } from './constants/logo-layout-variants';
 import type { LogoLayoutVariant } from './types/logo-layout-variant';
 

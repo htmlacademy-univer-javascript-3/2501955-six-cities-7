@@ -1,16 +1,16 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { isAxiosError } from 'axios';
 import { StatusCodes } from 'http-status-codes';
-import browserHistory from '../../constants/browser-history';
-import { ActionNamespace } from '../../enums/action-namespace';
-import { APIRoute } from '../../enums/api-route';
-import { AppRoute } from '../../enums/app-route';
-import type { APIThunkConfig } from '../../types/api-thunk-config';
-import type { Offer } from '../../types/offer';
-import type { OfferPreview } from '../../types/offer-preview';
-import type { OfferQuery } from '../../types/offer-query';
-import type { OfferReview } from '../../types/offer-review';
-import type { PostReviewQuery } from '../../types/post-review-query';
+import browserHistory from '@six-cities/constants/browser-history';
+import { ActionNamespace } from '@six-cities/enums/action-namespace';
+import { APIRoute } from '@six-cities/enums/api-route';
+import { AppRoute } from '@six-cities/enums/app-route';
+import type { APIThunkConfig } from '@six-cities/types/api-thunk-config';
+import type { Offer } from '@six-cities/types/offer';
+import type { OfferPreview } from '@six-cities/types/offer-preview';
+import type { OfferQuery } from '@six-cities/types/offer-query';
+import type { OfferReview } from '@six-cities/types/offer-review';
+import type { PostReviewQuery } from '@six-cities/types/post-review-query';
 import { redirectToRoute } from '../app/actions';
 import { getCurrentOfferRequestId } from './selectors';
 

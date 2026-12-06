@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react';
-import type { CityName } from '../../../../enums/city-name';
+import type { CityName } from '@six-cities/enums/city-name';
 
 type MainPageEmptyStateProps = {
   currentCity: CityName;
