@@ -17,16 +17,16 @@ type MapProps = {
 };
 
 function Map({ center, points, activePointId, layoutVariant = 'mainPage' }: MapProps): ReactElement {
-  const mapRef: RefObject<HTMLElement> = useRef<HTMLElement>(null);
-  const map: LeafletMap | null = useMap(mapRef, center);
+  const containerRef: RefObject<HTMLElement> = useRef<HTMLElement>(null);
+  const mapInstanceRef: RefObject<LeafletMap> = useMap(containerRef, center);
   const mapLayoutVariant: MapLayoutVariant = MAP_LAYOUT_VARIANTS[layoutVariant];
 
-  useMapMarkers(map, points, activePointId);
+  useMapMarkers(mapInstanceRef, points, activePointId);
 
   return (
     <section
       className={`map ${mapLayoutVariant.className}`}
-      ref={mapRef}
+      ref={containerRef}
     />
   );
 }
