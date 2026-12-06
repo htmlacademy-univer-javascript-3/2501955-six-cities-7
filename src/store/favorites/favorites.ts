@@ -3,12 +3,13 @@ import { ActionNamespace } from '../../enums/action-namespace';
 import { RequestStatus } from '../../enums/request-status';
 import type { FavoritesRequest } from '../../types/favorites-request';
 import { checkAuthorizationStatus, logout } from '../user/api-actions';
-import { fetchFavorites } from './api-actions';
+import { changeFavoriteStatus, fetchFavorites } from './api-actions';
 
 const initialState: FavoritesRequest = {
   offers: [],
   status: RequestStatus.Idle,
   requestId: null,
+  changeRequestIds: {},
 };
 
 export const favorites = createSlice({
@@ -32,6 +33,33 @@ export const favorites = createSlice({
         if (state.requestId === action.meta.requestId) {
           state.status = RequestStatus.Failed;
           state.requestId = null;
+        }
+      })
+      .addCase(changeFavoriteStatus.pending, (state, action) => {
+        state.changeRequestIds[action.meta.arg] = action.meta.requestId;
+      })
+      .addCase(changeFavoriteStatus.fulfilled, (state, action) => {
+        const { arg: offerId, requestId }: typeof action.meta = action.meta;
+        if (state.changeRequestIds[offerId] !== requestId) {
+          return;
+        }
+
+        delete state.changeRequestIds[offerId];
+        const favoriteIndex: number = state.offers.findIndex(({ id }) => id === offerId);
+        if (action.payload.isFavorite) {
+          if (favoriteIndex === -1) {
+            state.offers.push(action.payload);
+          } else {
+            state.offers[favoriteIndex] = action.payload;
+          }
+        } else if (favoriteIndex !== -1) {
+          state.offers.splice(favoriteIndex, 1);
+        }
+      })
+      .addCase(changeFavoriteStatus.rejected, (state, action) => {
+        const { arg: offerId, requestId }: typeof action.meta = action.meta;
+        if (state.changeRequestIds[offerId] === requestId) {
+          delete state.changeRequestIds[offerId];
         }
       })
       .addCase(checkAuthorizationStatus.rejected, (state, action) => action.meta.aborted ? state : initialState)

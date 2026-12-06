@@ -6,7 +6,22 @@ import type { APIThunkConfig } from '../../types/api-thunk-config';
 import type { AppState } from '../../types/app-state';
 import type { OfferPreview } from '../../types/offer-preview';
 import { getIsAuthorized } from '../user/selectors';
-import { getFavoritesStatus } from './selectors';
+import {
+  getCanChangeFavoriteStatus,
+  getFavoriteChangeRequestId,
+  getFavoritesStatus,
+  getHasPendingFavoriteChanges,
+  getIsFavorite,
+} from './selectors';
+
+enum FavoriteStatus {
+  Removed = 0,
+  Added = 1,
+}
+
+type FavoriteOffer = OfferPreview & {
+  isFavorite: boolean;
+};
 
 export const fetchFavorites = createAsyncThunk<OfferPreview[], undefined, APIThunkConfig>(
   `${ActionNamespace.Favorites}/fetch`,
@@ -17,7 +32,35 @@ export const fetchFavorites = createAsyncThunk<OfferPreview[], undefined, APIThu
   {
     condition: (_arg, { getState }): boolean => {
       const state: AppState = getState();
-      return getIsAuthorized(state) && getFavoritesStatus(state) !== RequestStatus.Pending;
+      const status: RequestStatus = getFavoritesStatus(state);
+      return getIsAuthorized(state) &&
+        status !== RequestStatus.Pending &&
+        (status === RequestStatus.Failed || !getHasPendingFavoriteChanges(state));
     },
+  },
+);
+
+export const changeFavoriteStatus = createAsyncThunk<FavoriteOffer, string, APIThunkConfig>(
+  `${ActionNamespace.Favorites}/changeStatus`,
+  async (offerId, { dispatch, extra: api, getState, requestId, signal }) => {
+    if (getFavoritesStatus(getState()) === RequestStatus.Failed) {
+      await dispatch(fetchFavorites()).unwrap();
+    }
+
+    const state: AppState = getState();
+    if (signal.aborted || getFavoriteChangeRequestId(state, offerId) !== requestId) {
+      throw new Error('The favorite request is no longer active');
+    }
+
+    const status: FavoriteStatus = getIsFavorite(state, offerId) ? FavoriteStatus.Removed : FavoriteStatus.Added;
+    const { data } = await api.post<FavoriteOffer>(
+      `${APIRoute.Favorite}/${encodeURIComponent(offerId)}/${status}`,
+      undefined,
+      { signal },
+    );
+    return data;
+  },
+  {
+    condition: (offerId, { getState }): boolean => getCanChangeFavoriteStatus(getState(), offerId),
   },
 );

@@ -10,7 +10,7 @@ type OffersListSortProps = {
 function OffersListSort({ activeSortState, onSortStateChange }: OffersListSortProps): ReactElement {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
-  const selectSortState = (sortState: OffersListSortState): void => {
+  const handleSortStateChange = (sortState: OffersListSortState): void => {
     if (sortState !== activeSortState) {
       onSortStateChange(sortState);
     }
@@ -30,7 +30,7 @@ function OffersListSort({ activeSortState, onSortStateChange }: OffersListSortPr
           })}
           key={sortState}
           tabIndex={0}
-          onClick={() => selectSortState(sortState)}
+          onClick={() => handleSortStateChange(sortState)}
         >
           {sortState}
         </li>
