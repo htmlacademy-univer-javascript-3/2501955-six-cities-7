@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { RequestStatus } from '@six-cities/enums/request-status';
-import { makeCurrentOffer } from '@six-cities/testing/mocks/current-offer';
-import { makeOffer } from '@six-cities/testing/mocks/offer';
-import { makeOfferPreview } from '@six-cities/testing/mocks/offer-preview';
-import { makeOfferReview } from '@six-cities/testing/mocks/offer-review';
+import { makeCurrentOfferProcess } from '@six-cities/testing/mocks/make-current-offer-process';
+import { makeOffer } from '@six-cities/testing/mocks/make-offer';
+import { makeOfferPreview } from '@six-cities/testing/mocks/make-offer-preview';
+import { makeOfferReview } from '@six-cities/testing/mocks/make-offer-review';
 import type { OfferQuery } from '@six-cities/types/offer-query';
 import type { PostReviewQuery } from '@six-cities/types/post-review-query';
 import type { CurrentOfferProcess } from '@six-cities/types/current-offer-process';
@@ -20,7 +20,7 @@ describe('Current offer reducer', () => {
   const reviewQuery: PostReviewQuery = { ...query, comment: review.comment, rating: review.rating };
   const oldQuery: OfferQuery = { offerId: 'previous-offer', requestId: 'previous-page' };
   const nearOffers: OfferPreview[] = [makeOfferPreview({ id: 'nearby-offer' })];
-  const pendingState: CurrentOfferProcess = makeCurrentOffer(query);
+  const pendingState: CurrentOfferProcess = makeCurrentOfferProcess(query);
   const error: Error = new Error('Request failed');
 
   describe('Offer details', () => {
@@ -29,7 +29,7 @@ describe('Current offer reducer', () => {
     });
 
     it('should reset the details, nearby offers and reviews when another offer starts loading', () => {
-      const previousState: CurrentOfferProcess = makeCurrentOffer({
+      const previousState: CurrentOfferProcess = makeCurrentOfferProcess({
         ...query,
         status: RequestStatus.Succeeded,
         offer,
@@ -119,7 +119,7 @@ describe('Current offer reducer', () => {
 
     it('should not append a review that is already in the list', () => {
       const action: ReturnType<typeof postReview.fulfilled> = postReview.fulfilled(review, 'post-request', reviewQuery);
-      const state: CurrentOfferProcess = makeCurrentOffer({ ...query, reviews: [review] });
+      const state: CurrentOfferProcess = makeCurrentOfferProcess({ ...query, reviews: [review] });
 
       expect(currentOffer.reducer(state, action)).toBe(state);
     });

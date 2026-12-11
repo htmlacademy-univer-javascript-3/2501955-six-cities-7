@@ -2,8 +2,8 @@ import { screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { AppRoute } from '@six-cities/enums/app-route';
 import { RequestStatus } from '@six-cities/enums/request-status';
-import { makeCurrentOffer } from '@six-cities/testing/mocks/current-offer';
-import { makeOfferPreview } from '@six-cities/testing/mocks/offer-preview';
+import { makeCurrentOfferProcess } from '@six-cities/testing/mocks/make-current-offer-process';
+import { makeOfferPreview } from '@six-cities/testing/mocks/make-offer-preview';
 import { renderWithProviders } from '@six-cities/testing/utils/render-with-providers';
 import type { OfferPreview } from '@six-cities/types/offer-preview';
 import OfferPageNearOffers from './offer-page-near-offers';
@@ -14,7 +14,7 @@ describe('OfferPageNearOffers', () => {
 
     beforeEach(() => {
       renderWithProviders(<OfferPageNearOffers />, {
-        currentOffer: makeCurrentOffer({ nearOffers: [offer], nearOffersStatus: RequestStatus.Succeeded }),
+        currentOffer: makeCurrentOfferProcess({ nearOffers: [offer], nearOffersStatus: RequestStatus.Succeeded }),
       });
     });
 
@@ -30,7 +30,7 @@ describe('OfferPageNearOffers', () => {
   describe('Load errors', () => {
     it('should show an error if nearby offers fail to load', () => {
       renderWithProviders(<OfferPageNearOffers />, {
-        currentOffer: makeCurrentOffer({ nearOffersStatus: RequestStatus.Failed }),
+        currentOffer: makeCurrentOfferProcess({ nearOffersStatus: RequestStatus.Failed }),
       });
 
       expect(screen.getByRole('alert')).toHaveTextContent('Could not load nearby offers.');

@@ -26,6 +26,7 @@ function Map({ center, points, activePointId, layoutVariant = 'mainPage' }: MapP
   return (
     <section
       className={`map ${mapLayoutVariant.className}`}
+      data-testid="offers-map"
       ref={containerRef}
     />
   );

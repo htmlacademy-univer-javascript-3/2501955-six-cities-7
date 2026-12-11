@@ -1,17 +1,25 @@
 import { screen } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import userEvent from '@testing-library/user-event';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { AppRoute } from '@six-cities/enums/app-route';
+import { CityName } from '@six-cities/enums/city-name';
 import { RequestStatus } from '@six-cities/enums/request-status';
-import { makeOfferPreview } from '@six-cities/testing/mocks/offer-preview';
+import { makeOfferPreview } from '@six-cities/testing/mocks/make-offer-preview';
+import { getOfferMapMarkers } from '@six-cities/testing/utils/get-offer-map-markers';
 import { renderWithProviders } from '@six-cities/testing/utils/render-with-providers';
 import type { OfferPreview } from '@six-cities/types/offer-preview';
 import MainPage from './main-page';
 
-vi.mock('@six-cities/components/map/map', () => ({ default: () => null }));
-
 describe('MainPage', () => {
+  const parisOffer: OfferPreview = makeOfferPreview({ title: 'Riverside apartment in Paris' });
+  const secondParisOffer: OfferPreview = makeOfferPreview({ id: 'paris-studio', title: 'Studio in Paris' });
+
   function renderMainPage(status: RequestStatus, offers: OfferPreview[] = []): void {
     renderWithProviders(<MainPage />, { offers: { offers, status } });
+  }
+
+  function getMarkerSources(): (string | null)[] {
+    return getOfferMapMarkers().map((marker) => marker.getAttribute('src'));
   }
 
   describe('Loaded offers', () => {
@@ -45,6 +53,39 @@ describe('MainPage', () => {
       renderMainPage(RequestStatus.Failed);
 
       expect(screen.getByRole('alert')).toHaveTextContent('Could not load offers.');
+    });
+  });
+
+  describe('City selection', () => {
+    it('should update the list, count and map after selecting a different city', async () => {
+      const cologneOffer: OfferPreview = makeOfferPreview({
+        id: 'cologne-offer', title: 'Apartment in Cologne', city: { ...parisOffer.city, name: CityName.Cologne },
+      });
+      renderMainPage(RequestStatus.Succeeded, [parisOffer, cologneOffer, secondParisOffer]);
+      expect(getMarkerSources()).toEqual(['img/pin.svg', 'img/pin.svg']);
+
+      await userEvent.setup().click(screen.getByRole('link', { name: CityName.Cologne }));
+
+      expect(screen.getByRole('link', { name: cologneOffer.title })).toBeVisible();
+      expect(screen.queryByRole('link', { name: parisOffer.title })).not.toBeInTheDocument();
+      expect(screen.getByText('1 place to stay in Cologne')).toBeVisible();
+      expect(getMarkerSources()).toEqual(['img/pin.svg']);
+    });
+  });
+
+  describe('Map highlighting', () => {
+    it('should highlight only the hovered offer and restore its default marker on mouse leave', async () => {
+      renderMainPage(RequestStatus.Succeeded, [parisOffer, secondParisOffer]);
+      const user: ReturnType<typeof userEvent.setup> = userEvent.setup();
+      const offerLink: HTMLElement = screen.getByRole('link', { name: parisOffer.title });
+
+      await user.hover(offerLink);
+
+      expect(getMarkerSources()).toEqual(['img/pin-active.svg', 'img/pin.svg']);
+
+      await user.unhover(offerLink);
+
+      expect(getMarkerSources()).toEqual(['img/pin.svg', 'img/pin.svg']);
     });
   });
 });

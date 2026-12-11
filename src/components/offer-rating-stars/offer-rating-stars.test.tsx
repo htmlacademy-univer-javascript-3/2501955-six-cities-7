@@ -13,7 +13,7 @@ describe('OfferRatingStars', () => {
     (rating, width) => {
       render(<OfferRatingStars rating={rating} />);
 
-      expect(screen.getByText('Rating').previousElementSibling).toHaveStyle({ width });
+      expect(screen.getByTestId('rating-fill')).toHaveStyle({ width });
     },
   );
 });

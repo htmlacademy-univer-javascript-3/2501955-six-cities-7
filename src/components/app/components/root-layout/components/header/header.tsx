@@ -43,7 +43,7 @@ function Header({
                     {isAuthorized ? (
                       <>
                         <span className="header__user-name user__name">{email ?? 'Favorites'}</span>
-                        <span className="header__favorite-count">{favoritesCount}</span>
+                        <span className="header__favorite-count" data-testid="favorites-count">{favoritesCount}</span>
                       </>
                     ) : (
                       <span className="header__login">Sign in</span>

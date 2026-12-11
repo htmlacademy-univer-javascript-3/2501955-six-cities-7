@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { AuthorizationStatus } from '@six-cities/enums/authorization-status';
-import { makeAppState } from '@six-cities/testing/mocks/app-state';
+import { makeAppState } from '@six-cities/testing/mocks/make-app-state';
 import { AUTHORIZED_USER, GUEST_USER } from '@six-cities/testing/mocks/user-state';
 import type { AppState } from '@six-cities/types/app-state';
 import { getAuthorizationStatus, getIsAuthorized, getUser } from './selectors';

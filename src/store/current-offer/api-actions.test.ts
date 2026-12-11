@@ -1,13 +1,15 @@
 import type { Action, Middleware } from '@reduxjs/toolkit';
 import { StatusCodes } from 'http-status-codes';
 import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
+import browserHistory from '@six-cities/constants/browser-history';
 import { APIRoute } from '@six-cities/enums/api-route';
 import { AppRoute } from '@six-cities/enums/app-route';
-import { makeCurrentOffer } from '@six-cities/testing/mocks/current-offer';
-import { makeOffer } from '@six-cities/testing/mocks/offer';
-import { makeOfferPreview } from '@six-cities/testing/mocks/offer-preview';
-import { makeOfferReview } from '@six-cities/testing/mocks/offer-review';
-import { createTestStore, type TestStoreContext } from '@six-cities/testing/utils/test-store';
+import { makeCurrentOfferProcess } from '@six-cities/testing/mocks/make-current-offer-process';
+import { makeOffer } from '@six-cities/testing/mocks/make-offer';
+import { makeOfferPreview } from '@six-cities/testing/mocks/make-offer-preview';
+import { makeOfferReview } from '@six-cities/testing/mocks/make-offer-review';
+import { createDeferredPromise } from '@six-cities/testing/utils/create-deferred-promise';
+import { createTestStore, type TestStoreContext } from '@six-cities/testing/utils/create-test-store';
 import type { OfferQuery } from '@six-cities/types/offer-query';
 import type { CurrentOfferProcess } from '@six-cities/types/current-offer-process';
 import type { Offer } from '@six-cities/types/offer';
@@ -23,7 +25,7 @@ describe('Current offer async actions', () => {
   const offerPath: string = `${APIRoute.Offers}/offer%2F1`;
   const nearbyPath: string = `${offerPath}/nearby`;
   const commentsPath: string = `${APIRoute.Comments}/offer%2F1`;
-  const activeOffer: CurrentOfferProcess = makeCurrentOffer({ offerId: offer.id });
+  const activeOffer: CurrentOfferProcess = makeCurrentOfferProcess({ offerId: offer.id });
   const query: OfferQuery = { offerId: offer.id, requestId: activeOffer.requestId };
   const review: OfferReview = makeOfferReview();
   const reviewData: Pick<OfferReview, 'comment' | 'rating'> = { comment: review.comment, rating: review.rating };
@@ -40,12 +42,12 @@ describe('Current offer async actions', () => {
   let context: TestStoreContext;
 
   beforeEach(() => {
-    onRedirect.mockClear();
     context = createTestStore({ currentOffer: activeOffer }, [recordRedirects]);
   });
 
   afterEach(() => {
     context.mockApi.restore();
+    vi.restoreAllMocks();
   });
 
   describe('fetchCurrentOffer', () => {
@@ -91,6 +93,19 @@ describe('Current offer async actions', () => {
       store.dispatch(fetchCurrentOffer.pending('new-page', 'another-offer'));
       await request;
 
+      expect(onRedirect).not.toHaveBeenCalled();
+    });
+
+    it('should not redirect when a 404 arrives after navigation to another page', async () => {
+      const { mockApi, store } = context;
+      const response: ReturnType<typeof createDeferredPromise<[StatusCodes]>> = createDeferredPromise();
+      mockApi.onGet(offerPath).reply(() => response.promise);
+
+      const request: FetchCurrentOfferRequest = store.dispatch(fetchCurrentOffer(offer.id));
+      vi.spyOn(browserHistory, 'location', 'get').mockReturnValue({ ...browserHistory.location, key: 'next-location' });
+      response.resolve([StatusCodes.NOT_FOUND]);
+
+      await expect(request.unwrap()).rejects.toMatchObject({ message: 'Request failed with status code 404' });
       expect(onRedirect).not.toHaveBeenCalled();
     });
   });

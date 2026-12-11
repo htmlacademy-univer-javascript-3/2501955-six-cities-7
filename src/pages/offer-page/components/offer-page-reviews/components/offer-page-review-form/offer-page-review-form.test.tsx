@@ -1,6 +1,8 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import type { ChangeEvent, FormEvent } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { makeOfferReview } from '@six-cities/testing/mocks/offer-review';
+import { makeOfferReview } from '@six-cities/testing/mocks/make-offer-review';
 import { useOfferReviewForm } from './hooks/use-offer-review-form';
 import OfferPageReviewForm from './offer-page-review-form';
 
@@ -59,6 +61,37 @@ describe('OfferPageReviewForm', () => {
 
     it('should disable the submit button and show the pending label', () => {
       expect(screen.getByRole('button', { name: 'Submitting...' })).toBeDisabled();
+    });
+  });
+
+  describe('Form controls', () => {
+    it('should pass the selected rating to its change handler', async () => {
+      const handleRatingChange: ReturnType<typeof vi.fn<[ChangeEvent<HTMLInputElement>], void>> = vi.fn();
+      renderReviewForm({ handleRatingChange });
+
+      await userEvent.setup().click(screen.getByTitle('perfect'));
+
+      expect(handleRatingChange).toHaveBeenCalledTimes(1);
+    });
+
+    it('should pass comment edits to the change handler', async () => {
+      const handleCommentChange: ReturnType<typeof vi.fn<[ChangeEvent<HTMLTextAreaElement>], void>> = vi.fn();
+      renderReviewForm({ handleCommentChange });
+
+      await userEvent.setup().type(screen.getByRole('textbox', { name: 'Your review' }), 'a');
+
+      expect(handleCommentChange).toHaveBeenCalledTimes(1);
+    });
+
+    it('should call the submit handler when a valid review is submitted', async () => {
+      const handleSubmit: ReturnType<typeof vi.fn<[FormEvent<HTMLFormElement>], void>> = vi.fn((event) => {
+        event.preventDefault();
+      });
+      renderReviewForm({ canSubmit: true, handleSubmit });
+
+      await userEvent.setup().click(screen.getByRole('button', { name: 'Submit' }));
+
+      expect(handleSubmit).toHaveBeenCalledTimes(1);
     });
   });
 

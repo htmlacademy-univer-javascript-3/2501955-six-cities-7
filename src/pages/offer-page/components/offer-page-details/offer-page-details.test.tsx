@@ -1,6 +1,6 @@
 import { screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { makeOffer } from '@six-cities/testing/mocks/offer';
+import { makeOffer } from '@six-cities/testing/mocks/make-offer';
 import { renderWithProviders } from '@six-cities/testing/utils/render-with-providers';
 import type { Offer } from '@six-cities/types/offer';
 import OfferPageDetails from './offer-page-details';

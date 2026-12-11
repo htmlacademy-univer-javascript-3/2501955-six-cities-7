@@ -2,8 +2,8 @@ import { StatusCodes } from 'http-status-codes';
 import { describe, expect, it, vi, type Mock } from 'vitest';
 import { APIRoute } from '@six-cities/enums/api-route';
 import { RequestStatus } from '@six-cities/enums/request-status';
-import { makeOfferPreview } from '@six-cities/testing/mocks/offer-preview';
-import { createTestStore, type TestStoreContext } from '@six-cities/testing/utils/test-store';
+import { makeOfferPreview } from '@six-cities/testing/mocks/make-offer-preview';
+import { createTestStore } from '@six-cities/testing/utils/create-test-store';
 import { AUTHORIZED_USER, GUEST_USER } from '@six-cities/testing/mocks/user-state';
 import type { FavoritesRequest } from '@six-cities/types/favorites-request';
 import type { OfferPreview } from '@six-cities/types/offer-preview';
@@ -22,14 +22,14 @@ describe('Favorites async actions', () => {
 
   describe('fetchFavorites', () => {
     it('should load favorites for an authorized user', async () => {
-      const { store, mockApi }: TestStoreContext = createTestStore({ user: AUTHORIZED_USER });
+      const { store, mockApi } = createTestStore({ user: AUTHORIZED_USER });
       mockApi.onGet(APIRoute.Favorite).reply(StatusCodes.OK, [favorite]);
 
       await expect(store.dispatch(fetchFavorites()).unwrap()).resolves.toEqual([favorite]);
     });
 
     it('should reject with the server error when loading favorites fails', async () => {
-      const { store, mockApi }: TestStoreContext = createTestStore({ user: AUTHORIZED_USER });
+      const { store, mockApi } = createTestStore({ user: AUTHORIZED_USER });
       mockApi.onGet(APIRoute.Favorite).reply(StatusCodes.INTERNAL_SERVER_ERROR);
 
       const result: Awaited<FetchFavoritesRequest> = await store.dispatch(fetchFavorites());
@@ -38,7 +38,7 @@ describe('Favorites async actions', () => {
     });
 
     it('should not fetch favorites for a guest', async () => {
-      const { store, mockApi }: TestStoreContext = createTestStore({ user: GUEST_USER });
+      const { store, mockApi } = createTestStore({ user: GUEST_USER });
 
       const result: Awaited<FetchFavoritesRequest> = await store.dispatch(fetchFavorites());
 
@@ -47,7 +47,7 @@ describe('Favorites async actions', () => {
     });
 
     it('should not start a second request while favorites are loading', async () => {
-      const { store, mockApi }: TestStoreContext = createTestStore({ user: AUTHORIZED_USER });
+      const { store, mockApi } = createTestStore({ user: AUTHORIZED_USER });
       mockApi.onGet(APIRoute.Favorite).replyOnce(StatusCodes.OK, [favorite]);
 
       const firstRequest: FetchFavoritesRequest = store.dispatch(fetchFavorites());
@@ -59,7 +59,7 @@ describe('Favorites async actions', () => {
     });
 
     it('should not refresh a loaded list while a favorite is being updated', async () => {
-      const { store, mockApi }: TestStoreContext = createTestStore({ user: AUTHORIZED_USER, favorites: loadedState });
+      const { store, mockApi } = createTestStore({ user: AUTHORIZED_USER, favorites: loadedState });
       mockApi.onPost(`${favoritePath}/1`).reply(StatusCodes.OK, favorite);
 
       const updateRequest: ChangeFavoriteStatusRequest = store.dispatch(changeFavoriteStatus(offer.id));
@@ -76,7 +76,7 @@ describe('Favorites async actions', () => {
       ['add', [], 1, favorite],
       ['remove', [favorite], 0, { ...favorite, isFavorite: false }],
     ])('should send a request to %s a favorite', async (_operation, offers, status, response) => {
-      const { store, mockApi }: TestStoreContext = createTestStore({
+      const { store, mockApi } = createTestStore({
         user: AUTHORIZED_USER,
         favorites: { ...loadedState, offers },
       });
@@ -86,7 +86,7 @@ describe('Favorites async actions', () => {
     });
 
     it('should reload a failed list before deciding whether to add or remove a favorite', async () => {
-      const { store, mockApi }: TestStoreContext = createTestStore({
+      const { store, mockApi } = createTestStore({
         user: AUTHORIZED_USER,
         favorites: { ...loadedState, status: RequestStatus.Failed },
       });
@@ -104,7 +104,7 @@ describe('Favorites async actions', () => {
     });
 
     it('should not send a favorite update if the session ends during list recovery', async () => {
-      const { store, mockApi }: TestStoreContext = createTestStore({
+      const { store, mockApi } = createTestStore({
         user: AUTHORIZED_USER,
         favorites: { ...loadedState, status: RequestStatus.Failed },
       });
@@ -120,7 +120,7 @@ describe('Favorites async actions', () => {
     });
 
     it('should not submit a second change for the same offer while the first is pending', async () => {
-      const { store, mockApi }: TestStoreContext = createTestStore({ user: AUTHORIZED_USER, favorites: loadedState });
+      const { store, mockApi } = createTestStore({ user: AUTHORIZED_USER, favorites: loadedState });
       mockApi.onPost(`${favoritePath}/1`).replyOnce(StatusCodes.OK, favorite);
 
       const firstRequest: ChangeFavoriteStatusRequest = store.dispatch(changeFavoriteStatus(offer.id));
@@ -133,7 +133,7 @@ describe('Favorites async actions', () => {
 
     it('should reject with the server error when updating a favorite fails', async () => {
       const state: FavoritesRequest = { ...loadedState, offers: [favorite] };
-      const { store, mockApi }: TestStoreContext = createTestStore({ user: AUTHORIZED_USER, favorites: state });
+      const { store, mockApi } = createTestStore({ user: AUTHORIZED_USER, favorites: state });
       mockApi.onPost(`${favoritePath}/0`).reply(StatusCodes.INTERNAL_SERVER_ERROR);
 
       const result: Awaited<ChangeFavoriteStatusRequest> = await store.dispatch(changeFavoriteStatus(offer.id));
