@@ -1,12 +1,12 @@
 import type { ReactElement } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useParams } from 'react-router-dom';
-import { RequestStatus } from '../../enums/request-status';
-import { useAppSelector } from '../../hooks/use-app-selector';
-import { getCurrentOffer, getCurrentOfferId, getCurrentOfferStatus } from '../../store/current-offer/selectors';
-import type { Offer } from '../../types/offer';
+import { RequestStatus } from '@six-cities/enums/request-status';
+import { useAppSelector } from '@six-cities/hooks/use-app-selector';
+import { getCurrentOffer, getCurrentOfferId, getCurrentOfferStatus } from '@six-cities/store/current-offer/selectors';
+import type { Offer } from '@six-cities/types/offer';
 import { useOfferPageRequests } from './hooks/use-offer-page-requests';
-import Loader from '../../components/loader/loader';
+import Loader from '@six-cities/components/loader/loader';
 import OfferPageDetails from './components/offer-page-details/offer-page-details';
 import OfferPageMap from './components/offer-page-map/offer-page-map';
 import OfferPageNearOffers from './components/offer-page-near-offers/offer-page-near-offers';

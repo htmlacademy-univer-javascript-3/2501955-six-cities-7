@@ -1,11 +1,11 @@
 import leaflet, { type Map as LeafletMap, type Marker as LeafletMarker } from 'leaflet';
-import { useEffect, useRef } from 'react';
-import type { MapPoint } from '../../../types/map-point';
+import { useEffect, useRef, type RefObject } from 'react';
+import type { MapPoint } from '@six-cities/types/map-point';
 import { MAP_ACTIVE_MARKER } from '../constants/map-active-marker';
 import { MAP_DEFAULT_MARKER } from '../constants/map-default-marker';
 
 export function useMapMarkers(
-  map: LeafletMap | null,
+  mapInstanceRef: RefObject<LeafletMap>,
   points: readonly MapPoint[],
   activePointId: string | null,
 ): void {
@@ -13,6 +13,7 @@ export function useMapMarkers(
   const activeMarkerIdRef = useRef<string | null>(null);
 
   useEffect(() => {
+    const map: LeafletMap | null = mapInstanceRef.current;
     if (!map) {
       return;
     }
@@ -28,7 +29,7 @@ export function useMapMarkers(
       markersRef.current = null;
       activeMarkerIdRef.current = null;
     };
-  }, [map, points]);
+  }, [mapInstanceRef, points]);
 
   useEffect(() => {
     const markers: Map<string, LeafletMarker> | null = markersRef.current;
@@ -45,5 +46,5 @@ export function useMapMarkers(
       markers.get(activePointId)?.setIcon(MAP_ACTIVE_MARKER);
     }
     activeMarkerIdRef.current = activePointId;
-  }, [map, points, activePointId]);
+  }, [points, activePointId]);
 }

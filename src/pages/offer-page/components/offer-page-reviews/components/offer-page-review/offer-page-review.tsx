@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react';
-import type { OfferReview } from '../../../../../../types/offer-review';
+import type { OfferReview } from '@six-cities/types/offer-review';
 import { OFFER_REVIEW_DATE_FORMATTER } from './constants/offer-review-date-formatter';
-import OfferRatingStars from '../../../../../../components/offer-rating-stars/offer-rating-stars';
+import OfferRatingStars from '@six-cities/components/offer-rating-stars/offer-rating-stars';
 
 type OfferPageReviewProps = {
   review: OfferReview;

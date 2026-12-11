@@ -1,4 +1,4 @@
-import type { OfferPreview } from '../../../../../types/offer-preview';
+import type { OfferPreview } from '@six-cities/types/offer-preview';
 import { OffersListSortState } from '../enums/offers-list-sort-state';
 
 export const OFFER_COMPARATORS = {

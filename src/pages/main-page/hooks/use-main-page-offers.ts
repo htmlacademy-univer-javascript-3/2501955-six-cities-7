@@ -1,14 +1,14 @@
 import { useCallback, useMemo, useState } from 'react';
-import type { CityName } from '../../../enums/city-name';
-import type { RequestStatus } from '../../../enums/request-status';
-import { useAppDispatch } from '../../../hooks/use-app-dispatch';
-import { useAppSelector } from '../../../hooks/use-app-selector';
-import { setCurrentCity } from '../../../store/app/app';
-import { getCurrentCity } from '../../../store/app/selectors';
-import { getCurrentCityOfferPreviews, getOffersStatus } from '../../../store/offers/selectors';
-import type { AppDispatch } from '../../../types/app-state';
-import type { MapPoint } from '../../../types/map-point';
-import type { OfferPreview } from '../../../types/offer-preview';
+import type { CityName } from '@six-cities/enums/city-name';
+import type { RequestStatus } from '@six-cities/enums/request-status';
+import { useAppDispatch } from '@six-cities/hooks/use-app-dispatch';
+import { useAppSelector } from '@six-cities/hooks/use-app-selector';
+import { setCurrentCity } from '@six-cities/store/app/app';
+import { getCurrentCity } from '@six-cities/store/app/selectors';
+import { getCurrentCityOfferPreviews, getOffersStatus } from '@six-cities/store/offers/selectors';
+import type { AppDispatch } from '@six-cities/types/app-state';
+import type { MapPoint } from '@six-cities/types/map-point';
+import type { OfferPreview } from '@six-cities/types/offer-preview';
 
 type MainPageOffersState = {
   activeTab: CityName;

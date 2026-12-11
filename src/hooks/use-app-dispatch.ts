@@ -1,4 +1,4 @@
 import { useDispatch } from 'react-redux';
-import type { AppDispatch } from '../types/app-state';
+import type { AppDispatch } from '@six-cities/types/app-state';
 
 export const useAppDispatch = () => useDispatch<AppDispatch>();

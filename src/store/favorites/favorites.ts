@@ -1,7 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { ActionNamespace } from '../../enums/action-namespace';
-import { RequestStatus } from '../../enums/request-status';
-import type { FavoritesRequest } from '../../types/favorites-request';
+import { ActionNamespace } from '@six-cities/enums/action-namespace';
+import { RequestStatus } from '@six-cities/enums/request-status';
+import type { FavoritesRequest } from '@six-cities/types/favorites-request';
 import { checkAuthorizationStatus, logout } from '../user/api-actions';
 import { changeFavoriteStatus, fetchFavorites } from './api-actions';
 

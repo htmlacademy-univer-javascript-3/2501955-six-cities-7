@@ -1,8 +1,8 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react';
-import { useAppDispatch } from '../../../../../../../hooks/use-app-dispatch';
-import { postReview } from '../../../../../../../store/current-offer/api-actions';
-import type { AppDispatch } from '../../../../../../../types/app-state';
-import type { OfferQuery } from '../../../../../../../types/offer-query';
+import { useAppDispatch } from '@six-cities/hooks/use-app-dispatch';
+import { postReview } from '@six-cities/store/current-offer/api-actions';
+import type { AppDispatch } from '@six-cities/types/app-state';
+import type { OfferQuery } from '@six-cities/types/offer-query';
 import { OFFER_REVIEW_MAX_COMMENT_LENGTH, OFFER_REVIEW_MIN_COMMENT_LENGTH } from '../constants/offer-review-comment-length';
 import { OFFER_REVIEW_FORM_INITIAL_DATA } from '../constants/offer-review-form-initial-data';
 import type { OfferReviewFormData } from '../types/offer-review-form-data';

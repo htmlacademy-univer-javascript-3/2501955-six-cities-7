@@ -1,4 +1,4 @@
-import type { AuthorizationStatus } from '../enums/authorization-status';
+import type { AuthorizationStatus } from '@six-cities/enums/authorization-status';
 
 export type UserState = {
   authorizationStatus: AuthorizationStatus;

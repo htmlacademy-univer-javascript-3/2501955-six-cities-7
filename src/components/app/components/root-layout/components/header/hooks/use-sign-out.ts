@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { RequestStatus } from '../../../../../../../enums/request-status';
-import { useAppDispatch } from '../../../../../../../hooks/use-app-dispatch';
-import { logout } from '../../../../../../../store/user/api-actions';
-import type { AppDispatch } from '../../../../../../../types/app-state';
+import { RequestStatus } from '@six-cities/enums/request-status';
+import { useAppDispatch } from '@six-cities/hooks/use-app-dispatch';
+import { logout } from '@six-cities/store/user/api-actions';
+import type { AppDispatch } from '@six-cities/types/app-state';
 
 type SignOutState = {
   isSigningOut: boolean;

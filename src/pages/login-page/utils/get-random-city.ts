@@ -1,4 +1,4 @@
-import { CityName } from '../../../enums/city-name';
+import { CityName } from '@six-cities/enums/city-name';
 
 export function getRandomCity(): CityName {
   const cities: CityName[] = Object.values(CityName);

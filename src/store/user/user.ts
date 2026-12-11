@@ -1,7 +1,7 @@
 import { createSlice, isAnyOf } from '@reduxjs/toolkit';
-import { ActionNamespace } from '../../enums/action-namespace';
-import { AuthorizationStatus } from '../../enums/authorization-status';
-import type { UserState } from '../../types/user-state';
+import { ActionNamespace } from '@six-cities/enums/action-namespace';
+import { AuthorizationStatus } from '@six-cities/enums/authorization-status';
+import type { UserState } from '@six-cities/types/user-state';
 import { checkAuthorizationStatus, login, logout } from './api-actions';
 
 const initialState: UserState = {

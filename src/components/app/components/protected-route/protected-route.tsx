@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
 import { Navigate } from 'react-router-dom';
-import { AuthorizationStatus } from '../../../../enums/authorization-status';
-import type { AppRoute } from '../../../../enums/app-route';
-import { useAppSelector } from '../../../../hooks/use-app-selector';
-import { getAuthorizationStatus } from '../../../../store/user/selectors';
-import Loader from '../../../loader/loader';
+import { AuthorizationStatus } from '@six-cities/enums/authorization-status';
+import type { AppRoute } from '@six-cities/enums/app-route';
+import { useAppSelector } from '@six-cities/hooks/use-app-selector';
+import { getAuthorizationStatus } from '@six-cities/store/user/selectors';
+import Loader from '@six-cities/components/loader/loader';
 
 type ProtectedRouteProps = {
   restrictedFor: AuthorizationStatus;

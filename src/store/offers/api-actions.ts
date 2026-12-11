@@ -1,8 +1,8 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { ActionNamespace } from '../../enums/action-namespace';
-import { APIRoute } from '../../enums/api-route';
-import type { APIThunkConfig } from '../../types/api-thunk-config';
-import type { OfferPreview } from '../../types/offer-preview';
+import { ActionNamespace } from '@six-cities/enums/action-namespace';
+import { APIRoute } from '@six-cities/enums/api-route';
+import type { APIThunkConfig } from '@six-cities/types/api-thunk-config';
+import type { OfferPreview } from '@six-cities/types/offer-preview';
 
 export const fetchOffers = createAsyncThunk<OfferPreview[], undefined, APIThunkConfig>(
   `${ActionNamespace.Offers}/fetch`,

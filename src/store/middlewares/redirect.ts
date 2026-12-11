@@ -1,5 +1,5 @@
 import type { Action, Middleware } from '@reduxjs/toolkit';
-import browserHistory from '../../constants/browser-history';
+import browserHistory from '@six-cities/constants/browser-history';
 import { redirectToRoute } from '../app/actions';
 
 export const redirect: Middleware = () => (next) => (action: Action<unknown>): unknown => {

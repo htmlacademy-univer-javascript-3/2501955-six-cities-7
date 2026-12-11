@@ -1,10 +1,10 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { ActionNamespace } from '../../enums/action-namespace';
-import { APIRoute } from '../../enums/api-route';
-import { RequestStatus } from '../../enums/request-status';
-import type { APIThunkConfig } from '../../types/api-thunk-config';
-import type { AppState } from '../../types/app-state';
-import type { OfferPreview } from '../../types/offer-preview';
+import { ActionNamespace } from '@six-cities/enums/action-namespace';
+import { APIRoute } from '@six-cities/enums/api-route';
+import { RequestStatus } from '@six-cities/enums/request-status';
+import type { APIThunkConfig } from '@six-cities/types/api-thunk-config';
+import type { AppState } from '@six-cities/types/app-state';
+import type { OfferPreview } from '@six-cities/types/offer-preview';
 import { getIsAuthorized } from '../user/selectors';
 import {
   getCanChangeFavoriteStatus,

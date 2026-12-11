@@ -1,12 +1,12 @@
 import classNames from 'classnames';
 import type { ReactElement } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { RequestStatus } from '../../enums/request-status';
-import { useAppSelector } from '../../hooks/use-app-selector';
-import { getFavoritesByCity, getFavoritesStatus, getIsFavoritesEmpty } from '../../store/favorites/selectors';
-import type { FavoriteOfferGroup } from '../../types/favorite-offer-group';
-import Loader from '../../components/loader/loader';
-import Logo from '../../components/logo/logo';
+import { RequestStatus } from '@six-cities/enums/request-status';
+import { useAppSelector } from '@six-cities/hooks/use-app-selector';
+import { getFavoritesByCity, getFavoritesStatus, getIsFavoritesEmpty } from '@six-cities/store/favorites/selectors';
+import type { FavoriteOfferGroup } from '@six-cities/types/favorite-offer-group';
+import Loader from '@six-cities/components/loader/loader';
+import Logo from '@six-cities/components/logo/logo';
 import FavoritesPageEmptyState from './components/favorites-page-empty-state/favorites-page-empty-state';
 import FavoritesPageLocationItem from './components/favorites-page-location-item/favorites-page-location-item';
 

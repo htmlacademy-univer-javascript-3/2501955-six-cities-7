@@ -1,9 +1,9 @@
 import { createSelector } from '@reduxjs/toolkit';
-import { RequestStatus } from '../../enums/request-status';
-import type { AppState } from '../../types/app-state';
-import type { Offer } from '../../types/offer';
-import type { OfferPreview } from '../../types/offer-preview';
-import type { OfferReview } from '../../types/offer-review';
+import { RequestStatus } from '@six-cities/enums/request-status';
+import type { AppState } from '@six-cities/types/app-state';
+import type { Offer } from '@six-cities/types/offer';
+import type { OfferPreview } from '@six-cities/types/offer-preview';
+import type { OfferReview } from '@six-cities/types/offer-review';
 
 const NEAR_OFFERS_LIMIT: number = 3;
 const REVIEWS_LIMIT: number = 10;

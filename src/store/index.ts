@@ -1,6 +1,6 @@
 import type { AxiosInstance } from 'axios';
 import { configureStore } from '@reduxjs/toolkit';
-import { createAPI } from '../services/api';
+import { createAPI } from '@six-cities/services/api';
 import { redirect } from './middlewares/redirect';
 import { sessionListener } from './middlewares/session-listener';
 import { rootReducer } from './root-reducer';

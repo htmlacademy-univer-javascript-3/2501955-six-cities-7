@@ -1,10 +1,10 @@
 import { memo, type ReactElement, useMemo, useState } from 'react';
-import type { CityName } from '../../../../enums/city-name';
-import type { OfferPreview } from '../../../../types/offer-preview';
-import { addPluralEnding } from '../../../../utils/add-plural-ending';
+import type { CityName } from '@six-cities/enums/city-name';
+import type { OfferPreview } from '@six-cities/types/offer-preview';
+import { addPluralEnding } from '@six-cities/utils/add-plural-ending';
 import { OFFER_COMPARATORS } from './constants/offer-comparators';
 import { OffersListSortState } from './enums/offers-list-sort-state';
-import OfferCard from '../../../../components/offer-card/offer-card';
+import OfferCard from '@six-cities/components/offer-card/offer-card';
 import OffersListSort from './components/offers-list-sort/offers-list-sort';
 
 type MainPageOffersListProps = {

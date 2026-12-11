@@ -1,12 +1,12 @@
 import { useNavigate } from 'react-router-dom';
-import { AppRoute } from '../../../enums/app-route';
-import { AuthorizationStatus } from '../../../enums/authorization-status';
-import { useAppDispatch } from '../../../hooks/use-app-dispatch';
-import { useAppSelector } from '../../../hooks/use-app-selector';
-import { changeFavoriteStatus } from '../../../store/favorites/api-actions';
-import { getCanChangeFavoriteStatus, getIsFavorite } from '../../../store/favorites/selectors';
-import { getAuthorizationStatus } from '../../../store/user/selectors';
-import type { AppDispatch } from '../../../types/app-state';
+import { AppRoute } from '@six-cities/enums/app-route';
+import { AuthorizationStatus } from '@six-cities/enums/authorization-status';
+import { useAppDispatch } from '@six-cities/hooks/use-app-dispatch';
+import { useAppSelector } from '@six-cities/hooks/use-app-selector';
+import { changeFavoriteStatus } from '@six-cities/store/favorites/api-actions';
+import { getCanChangeFavoriteStatus, getIsFavorite } from '@six-cities/store/favorites/selectors';
+import { getAuthorizationStatus } from '@six-cities/store/user/selectors';
+import type { AppDispatch } from '@six-cities/types/app-state';
 
 type OfferBookmarkState = {
   isInBookmarks: boolean;
