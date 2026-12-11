@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { RequestStatus } from '@six-cities/enums/request-status';
-import { makeOfferPreview } from '@six-cities/testing/mocks/offer-preview';
+import { makeOfferPreview } from '@six-cities/testing/mocks/make-offer-preview';
 import type { FavoritesRequest } from '@six-cities/types/favorites-request';
 import { checkAuthorizationStatus, logout } from '../user/api-actions';
 import { changeFavoriteStatus, fetchFavorites } from './api-actions';

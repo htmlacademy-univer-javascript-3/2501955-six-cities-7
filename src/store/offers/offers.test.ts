@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { RequestStatus } from '@six-cities/enums/request-status';
-import { makeOfferPreview } from '@six-cities/testing/mocks/offer-preview';
+import { makeOfferPreview } from '@six-cities/testing/mocks/make-offer-preview';
 import type { OfferPreview } from '@six-cities/types/offer-preview';
 import type { OffersRequest } from '@six-cities/types/offers-request';
 import { fetchOffers } from './api-actions';

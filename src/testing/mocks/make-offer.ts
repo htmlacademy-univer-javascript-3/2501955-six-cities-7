@@ -2,7 +2,7 @@ import faker from 'faker';
 import type { Offer } from '@six-cities/types/offer';
 import type { OfferPreview } from '@six-cities/types/offer-preview';
 import { OFFER_AUTHOR } from './offer-author';
-import { makeOfferPreview } from './offer-preview';
+import { makeOfferPreview } from './make-offer-preview';
 
 export function makeOffer(overrides: Partial<Offer> = {}): Offer {
   const { previewImage, ...summary }: OfferPreview = makeOfferPreview();

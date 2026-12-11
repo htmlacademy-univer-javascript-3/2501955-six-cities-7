@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { RequestStatus } from '@six-cities/enums/request-status';
-import { makeAppState } from '@six-cities/testing/mocks/app-state';
-import { makeCurrentOffer } from '@six-cities/testing/mocks/current-offer';
-import { makeOffer } from '@six-cities/testing/mocks/offer';
-import { makeOfferPreview } from '@six-cities/testing/mocks/offer-preview';
-import { makeOfferReview } from '@six-cities/testing/mocks/offer-review';
+import { makeAppState } from '@six-cities/testing/mocks/make-app-state';
+import { makeCurrentOfferProcess } from '@six-cities/testing/mocks/make-current-offer-process';
+import { makeOffer } from '@six-cities/testing/mocks/make-offer';
+import { makeOfferPreview } from '@six-cities/testing/mocks/make-offer-preview';
+import { makeOfferReview } from '@six-cities/testing/mocks/make-offer-review';
 import type { AppState } from '@six-cities/types/app-state';
 import type { Offer } from '@six-cities/types/offer';
 import type { OfferPreview } from '@six-cities/types/offer-preview';
@@ -38,7 +38,7 @@ describe('Current offer selectors', () => {
     });
 
     it('should return the loaded offer', () => {
-      state.currentOffer = makeCurrentOffer({ offer });
+      state.currentOffer = makeCurrentOfferProcess({ offer });
 
       expect(getCurrentOffer(state)).toEqual(offer);
     });
@@ -50,7 +50,7 @@ describe('Current offer selectors', () => {
     });
 
     it('should return the active offer ID', () => {
-      state.currentOffer = makeCurrentOffer({ offerId });
+      state.currentOffer = makeCurrentOfferProcess({ offerId });
 
       expect(getCurrentOfferId(state)).toBe(offerId);
     });
@@ -62,7 +62,7 @@ describe('Current offer selectors', () => {
     });
 
     it('should return the active request ID', () => {
-      state.currentOffer = makeCurrentOffer({ requestId });
+      state.currentOffer = makeCurrentOfferProcess({ requestId });
 
       expect(getCurrentOfferRequestId(state)).toBe(requestId);
     });
@@ -74,7 +74,7 @@ describe('Current offer selectors', () => {
     });
 
     it('should return the status of the active offer', () => {
-      state.currentOffer = makeCurrentOffer({ status: RequestStatus.Succeeded });
+      state.currentOffer = makeCurrentOfferProcess({ status: RequestStatus.Succeeded });
 
       expect(getCurrentOfferStatus(state)).toBe(RequestStatus.Succeeded);
     });
@@ -86,7 +86,7 @@ describe('Current offer selectors', () => {
     });
 
     it('should return the status of the nearby-offers request', () => {
-      state.currentOffer = makeCurrentOffer({ nearOffersStatus: RequestStatus.Failed });
+      state.currentOffer = makeCurrentOfferProcess({ nearOffersStatus: RequestStatus.Failed });
 
       expect(getNearOffersStatus(state)).toBe(RequestStatus.Failed);
     });
@@ -98,7 +98,7 @@ describe('Current offer selectors', () => {
     });
 
     it('should return the status of the reviews request', () => {
-      state.currentOffer = makeCurrentOffer({ reviewsStatus: RequestStatus.Succeeded });
+      state.currentOffer = makeCurrentOfferProcess({ reviewsStatus: RequestStatus.Succeeded });
 
       expect(getReviewsStatus(state)).toBe(RequestStatus.Succeeded);
     });
@@ -110,7 +110,7 @@ describe('Current offer selectors', () => {
     });
 
     it('should count all reviews, including those outside the display limit', () => {
-      state.currentOffer = makeCurrentOffer({
+      state.currentOffer = makeCurrentOfferProcess({
         reviews: Array.from({ length: reviewsCount }, (_item, index) => makeOfferReview({ id: `review-${index}` })),
       });
 
@@ -125,7 +125,7 @@ describe('Current offer selectors', () => {
 
     it('should display the first three nearby offers in server order', () => {
       const offers: OfferPreview[] = Array.from({ length: 4 }, (_item, index) => makeOfferPreview({ id: `nearby-${index}` }));
-      state.currentOffer = makeCurrentOffer({ nearOffers: offers });
+      state.currentOffer = makeCurrentOfferProcess({ nearOffers: offers });
 
       expect(getDisplayedNearOffers(state)).toEqual(offers.slice(0, 3));
     });
@@ -146,14 +146,14 @@ describe('Current offer selectors', () => {
     });
 
     it('should display the ten newest reviews first', () => {
-      state.currentOffer = makeCurrentOffer({ reviews });
+      state.currentOffer = makeCurrentOfferProcess({ reviews });
       const newestReviews: OfferReview[] = reviews.slice(2).reverse();
 
       expect(getDisplayedReviews(state)).toEqual(newestReviews);
     });
 
     it('should not reorder the stored reviews', () => {
-      state.currentOffer = makeCurrentOffer({ reviews });
+      state.currentOffer = makeCurrentOfferProcess({ reviews });
       const originalOrder: OfferReview[] = [...reviews];
 
       getDisplayedReviews(state);

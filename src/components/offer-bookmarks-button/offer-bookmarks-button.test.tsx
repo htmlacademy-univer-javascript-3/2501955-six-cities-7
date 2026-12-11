@@ -1,8 +1,13 @@
 import { screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { StatusCodes } from 'http-status-codes';
+import { Route, Routes } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
+import { APIRoute } from '@six-cities/enums/api-route';
+import { AppRoute } from '@six-cities/enums/app-route';
 import { RequestStatus } from '@six-cities/enums/request-status';
 import { favorites } from '@six-cities/store/favorites/favorites';
-import { makeOfferPreview } from '@six-cities/testing/mocks/offer-preview';
+import { makeOfferPreview } from '@six-cities/testing/mocks/make-offer-preview';
 import { renderWithProviders } from '@six-cities/testing/utils/render-with-providers';
 import { AUTHORIZED_USER, GUEST_USER } from '@six-cities/testing/mocks/user-state';
 import type { FavoritesRequest } from '@six-cities/types/favorites-request';
@@ -35,5 +40,34 @@ describe('OfferBookmarksButton', () => {
     });
 
     expect(screen.getByRole('button')).toBeDisabled();
+  });
+
+  it('should take a guest to sign in when clicking the button', async () => {
+    renderWithProviders(
+      <Routes>
+        <Route path={AppRoute.Root} element={<OfferBookmarksButton offerId={offer.id} />} />
+        <Route path={AppRoute.Login} element={<p>Sign-in page</p>} />
+      </Routes>,
+      { user: GUEST_USER },
+    );
+
+    await userEvent.setup().click(screen.getByRole('button'));
+
+    expect(screen.getByText('Sign-in page')).toBeVisible();
+  });
+
+  it.each([
+    ['add', [], 1, true],
+    ['remove', [offer], 0, false],
+  ])('should update the active style after a click to %s the offer', async (_operation, offers, status, isFavorite) => {
+    const { mockApi } = renderWithProviders(
+      <OfferBookmarksButton offerId={offer.id} isFullSize />,
+      { user: AUTHORIZED_USER, favorites: { ...loadedFavorites, offers } },
+    );
+    mockApi.onPost(`${APIRoute.Favorite}/${offer.id}/${status}`).reply(StatusCodes.OK, { ...offer, isFavorite });
+
+    await userEvent.setup().click(screen.getByRole('button'));
+
+    expect(screen.getByRole('button').classList.contains('offer__bookmark-button--active')).toBe(isFavorite);
   });
 });

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CityName } from '@six-cities/enums/city-name';
-import { makeAppState } from '@six-cities/testing/mocks/app-state';
+import { makeAppState } from '@six-cities/testing/mocks/make-app-state';
 import type { AppState } from '@six-cities/types/app-state';
 import { getCurrentCity } from './selectors';
 

@@ -16,7 +16,7 @@ function OfferRatingStars({
 
   return (
     <div className={`rating__stars ${starsLayoutVariant.className}`}>
-      <span style={{ width: `${Math.round(rating) * 20}%` }} />
+      <span data-testid="rating-fill" style={{ width: `${Math.round(rating) * 20}%` }} />
       <span className="visually-hidden">Rating</span>
     </div>
   );

@@ -1,8 +1,8 @@
 import { StatusCodes } from 'http-status-codes';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { APIRoute } from '@six-cities/enums/api-route';
-import { makeOfferPreview } from '@six-cities/testing/mocks/offer-preview';
-import { createTestStore, type TestStoreContext } from '@six-cities/testing/utils/test-store';
+import { makeOfferPreview } from '@six-cities/testing/mocks/make-offer-preview';
+import { createTestStore, type TestStoreContext } from '@six-cities/testing/utils/create-test-store';
 import type { OfferPreview } from '@six-cities/types/offer-preview';
 import { fetchOffers } from './api-actions';
 

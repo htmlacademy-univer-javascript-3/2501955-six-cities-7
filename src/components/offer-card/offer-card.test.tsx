@@ -1,7 +1,8 @@
 import { screen } from '@testing-library/react';
-import { beforeEach, describe, expect, it } from 'vitest';
+import userEvent from '@testing-library/user-event';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AppRoute } from '@six-cities/enums/app-route';
-import { makeOfferPreview } from '@six-cities/testing/mocks/offer-preview';
+import { makeOfferPreview } from '@six-cities/testing/mocks/make-offer-preview';
 import { renderWithProviders } from '@six-cities/testing/utils/render-with-providers';
 import type { OfferPreview } from '@six-cities/types/offer-preview';
 import OfferCard from './offer-card';
@@ -46,6 +47,29 @@ describe('OfferCard', () => {
       renderWithProviders(<OfferCard offer={{ ...offer, isPremium: false }} />);
 
       expect(screen.queryByText('Premium')).not.toBeInTheDocument();
+    });
+  });
+
+  describe('Pointer events', () => {
+    it('should call onMouseEnter when the pointer enters the card', async () => {
+      const onMouseEnter: ReturnType<typeof vi.fn<[], void>> = vi.fn();
+      renderWithProviders(<OfferCard offer={offer} onMouseEnter={onMouseEnter} />);
+
+      await userEvent.setup().hover(screen.getByRole('article'));
+
+      expect(onMouseEnter).toHaveBeenCalledTimes(1);
+    });
+
+    it('should call onMouseLeave when the pointer leaves the card', async () => {
+      const onMouseLeave: ReturnType<typeof vi.fn<[], void>> = vi.fn();
+      renderWithProviders(<OfferCard offer={offer} onMouseLeave={onMouseLeave} />);
+      const user: ReturnType<typeof userEvent.setup> = userEvent.setup();
+      const card: HTMLElement = screen.getByRole('article');
+
+      await user.hover(card);
+      await user.unhover(card);
+
+      expect(onMouseLeave).toHaveBeenCalledTimes(1);
     });
   });
 });

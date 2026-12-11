@@ -20,6 +20,7 @@ function RootLayout(): ReactElement {
         'page--gray page--login': isLoginPage,
         'page--favorites-empty': isFavoritesPage && isFavoritesEmpty,
       })}
+      data-testid="root-layout"
     >
       <Header
         isMainPage={isMainPage}

@@ -43,6 +43,7 @@ function OffersListSort({ activeSortState, onSortStateChange }: OffersListSortPr
       <span className="places__sorting-caption">Sort by</span>
       <span
         className="places__sorting-type"
+        data-testid="sorting-trigger"
         tabIndex={0}
         onClick={() => setIsDropdownOpen((prevIsOpen) => !prevIsOpen)}
       >

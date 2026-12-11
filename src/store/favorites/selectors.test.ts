@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { CityName } from '@six-cities/enums/city-name';
 import { RequestStatus } from '@six-cities/enums/request-status';
-import { makeAppState } from '@six-cities/testing/mocks/app-state';
-import { makeOfferPreview } from '@six-cities/testing/mocks/offer-preview';
+import { makeAppState } from '@six-cities/testing/mocks/make-app-state';
+import { makeOfferPreview } from '@six-cities/testing/mocks/make-offer-preview';
 import { AUTHORIZED_USER, GUEST_USER } from '@six-cities/testing/mocks/user-state';
 import type { AppState } from '@six-cities/types/app-state';
 import type { OfferPreview } from '@six-cities/types/offer-preview';

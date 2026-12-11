@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { makeOfferPreview } from '@six-cities/testing/mocks/offer-preview';
+import { makeOfferPreview } from '@six-cities/testing/mocks/make-offer-preview';
 import type { OfferPreview } from '@six-cities/types/offer-preview';
 import { OffersListSortState } from '../enums/offers-list-sort-state';
 import { OFFER_COMPARATORS } from './offer-comparators';

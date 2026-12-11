@@ -1,11 +1,11 @@
 import { render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { makeOfferReview } from '@six-cities/testing/mocks/offer-review';
+import { makeOfferReview } from '@six-cities/testing/mocks/make-offer-review';
 import type { OfferReview } from '@six-cities/types/offer-review';
 import OfferPageReview from './offer-page-review';
 
 describe('OfferPageReview', () => {
-  const review: OfferReview = makeOfferReview();
+  const review: OfferReview = makeOfferReview({ rating: 3 });
 
   beforeEach(() => {
     render(<ul><OfferPageReview review={review} /></ul>);
@@ -24,7 +24,7 @@ describe('OfferPageReview', () => {
   });
 
   it('should render the rating', () => {
-    expect(screen.getByText('Rating')).toBeInTheDocument();
+    expect(screen.getByTestId('rating-fill')).toHaveStyle({ width: '60%' });
   });
 
   it('should format the review date as month and year', () => {

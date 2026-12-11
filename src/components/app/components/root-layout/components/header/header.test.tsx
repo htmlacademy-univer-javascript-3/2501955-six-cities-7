@@ -1,9 +1,10 @@
 import { screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AppRoute } from '@six-cities/enums/app-route';
 import { RequestStatus } from '@six-cities/enums/request-status';
 import { favorites } from '@six-cities/store/favorites/favorites';
-import { makeOfferPreview } from '@six-cities/testing/mocks/offer-preview';
+import { makeOfferPreview } from '@six-cities/testing/mocks/make-offer-preview';
 import { renderWithProviders } from '@six-cities/testing/utils/render-with-providers';
 import { AUTHORIZED_USER, GUEST_USER } from '@six-cities/testing/mocks/user-state';
 import type { AppState } from '@six-cities/types/app-state';
@@ -49,7 +50,9 @@ describe('Header', () => {
         favorites: { ...favorites.getInitialState(), status: RequestStatus.Succeeded, offers: [makeOfferPreview()] },
       });
 
-      expect(within(screen.getByRole('navigation')).getByText('1')).toBeVisible();
+      const count: HTMLElement = screen.getByTestId('favorites-count');
+      expect(count).toBeVisible();
+      expect(count).toHaveTextContent(/^1$/);
     });
 
     it('should not show navigation while the session is being checked', () => {
@@ -80,6 +83,16 @@ describe('Header', () => {
   });
 
   describe('Sign out', () => {
+    it('should call the sign-out handler on click', async () => {
+      const handleSignOut: ReturnType<typeof vi.fn<[], void>> = vi.fn();
+      mockSignOut({ handleSignOut });
+      renderMainHeader({ user: AUTHORIZED_USER });
+
+      await userEvent.setup().click(screen.getByRole('button', { name: 'Sign out' }));
+
+      expect(handleSignOut).toHaveBeenCalledTimes(1);
+    });
+
     it('should show the sign-out button to an authorized user', () => {
       renderMainHeader({ user: AUTHORIZED_USER });
 
