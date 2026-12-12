@@ -6,11 +6,11 @@ type AppSliceState = {
   currentCity: CityName;
 };
 
-const initialState: AppSliceState = { currentCity: CityName.Paris };
+const INITIAL_STATE: AppSliceState = { currentCity: CityName.Paris };
 
 export const app = createSlice({
   name: ActionNamespace.App,
-  initialState,
+  initialState: INITIAL_STATE,
   reducers: {
     setCurrentCity: (state, action: PayloadAction<CityName>) => {
       state.currentCity = action.payload;

@@ -8,6 +8,8 @@ type OfferRatingStarsProps = {
   layoutVariant?: OfferRatingStarsLayoutVariantType;
 };
 
+const PERCENT_PER_STAR: number = 20;
+
 function OfferRatingStars({
   rating,
   layoutVariant = 'card',
@@ -16,7 +18,7 @@ function OfferRatingStars({
 
   return (
     <div className={`rating__stars ${starsLayoutVariant.className}`}>
-      <span data-testid="rating-fill" style={{ width: `${Math.round(rating) * 20}%` }} />
+      <span data-testid="rating-fill" style={{ width: `${Math.round(rating) * PERCENT_PER_STAR}%` }} />
       <span className="visually-hidden">Rating</span>
     </div>
   );
