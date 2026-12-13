@@ -1,2 +1,4 @@
-export const OFFER_REVIEW_MIN_COMMENT_LENGTH = 50;
-export const OFFER_REVIEW_MAX_COMMENT_LENGTH = 300;
+export const OFFER_REVIEW_COMMENT_LENGTH = {
+  Min: 50,
+  Max: 300,
+} as const;

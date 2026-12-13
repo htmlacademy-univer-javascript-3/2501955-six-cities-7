@@ -1,6 +1,6 @@
 import { Fragment, type ReactElement } from 'react';
 import type { OfferQuery } from '@six-cities/types/offer-query';
-import { OFFER_REVIEW_MAX_COMMENT_LENGTH, OFFER_REVIEW_MIN_COMMENT_LENGTH } from './constants/offer-review-comment-length';
+import { OFFER_REVIEW_COMMENT_LENGTH } from './constants/offer-review-comment-length';
 import { OFFER_REVIEW_FORM_CONTROL_MODELS } from './constants/offer-review-form-control-models';
 import { useOfferReviewForm } from './hooks/use-offer-review-form';
 
@@ -61,8 +61,8 @@ function OfferPageReviewForm(props: OfferPageReviewFormProps): ReactElement {
         value={comment}
         disabled={isSubmitting}
         onChange={handleCommentChange}
-        minLength={OFFER_REVIEW_MIN_COMMENT_LENGTH}
-        maxLength={OFFER_REVIEW_MAX_COMMENT_LENGTH}
+        minLength={OFFER_REVIEW_COMMENT_LENGTH.Min}
+        maxLength={OFFER_REVIEW_COMMENT_LENGTH.Max}
       />
       <div className="reviews__button-wrapper">
         <p className="reviews__help">
@@ -70,7 +70,7 @@ function OfferPageReviewForm(props: OfferPageReviewFormProps): ReactElement {
           <span className="reviews__star">rating</span> and describe your stay
           between&nbsp;
           <b className="reviews__text-amount">
-            {OFFER_REVIEW_MIN_COMMENT_LENGTH} and {OFFER_REVIEW_MAX_COMMENT_LENGTH} characters
+            {OFFER_REVIEW_COMMENT_LENGTH.Min} and {OFFER_REVIEW_COMMENT_LENGTH.Max} characters
           </b>
           .
         </p>

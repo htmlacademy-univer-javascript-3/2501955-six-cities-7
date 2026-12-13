@@ -4,14 +4,14 @@ import { RequestStatus } from '@six-cities/enums/request-status';
 import type { OffersRequest } from '@six-cities/types/offers-request';
 import { fetchOffers } from './api-actions';
 
-const initialState: OffersRequest = {
+const INITIAL_STATE: OffersRequest = {
   offers: [],
   status: RequestStatus.Idle,
 };
 
 export const offers = createSlice({
   name: ActionNamespace.Offers,
-  initialState,
+  initialState: INITIAL_STATE,
   reducers: {},
   extraReducers: (builder) => {
     builder

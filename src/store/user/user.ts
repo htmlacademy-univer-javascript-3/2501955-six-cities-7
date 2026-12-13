@@ -4,7 +4,7 @@ import { AuthorizationStatus } from '@six-cities/enums/authorization-status';
 import type { UserState } from '@six-cities/types/user-state';
 import { checkAuthorizationStatus, login, logout } from './api-actions';
 
-const initialState: UserState = {
+const INITIAL_STATE: UserState = {
   authorizationStatus: AuthorizationStatus.Unknown,
   email: null,
 };
@@ -15,7 +15,7 @@ const GUEST_USER: UserState = {
 
 export const user = createSlice({
   name: ActionNamespace.User,
-  initialState,
+  initialState: INITIAL_STATE,
   reducers: {},
   extraReducers: (builder) => {
     builder

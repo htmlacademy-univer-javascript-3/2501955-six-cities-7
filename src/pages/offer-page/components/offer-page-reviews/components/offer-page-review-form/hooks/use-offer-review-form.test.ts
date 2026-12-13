@@ -10,7 +10,7 @@ import { createTestProviders } from '@six-cities/testing/utils/create-test-provi
 import { submitForm } from '@six-cities/testing/utils/submit-form';
 import type { OfferQuery } from '@six-cities/types/offer-query';
 import type { OfferReview } from '@six-cities/types/offer-review';
-import { OFFER_REVIEW_MAX_COMMENT_LENGTH, OFFER_REVIEW_MIN_COMMENT_LENGTH } from '../constants/offer-review-comment-length';
+import { OFFER_REVIEW_COMMENT_LENGTH } from '../constants/offer-review-comment-length';
 import { useOfferReviewForm } from './use-offer-review-form';
 
 type ReviewHook = RenderHookResult<ReturnType<typeof useOfferReviewForm>, unknown>;
@@ -20,7 +20,7 @@ describe('useOfferReviewForm', () => {
   const { offerId, requestId } = makeCurrentOfferProcess();
   const query: OfferQuery = { offerId, requestId };
   const endpoint: string = `${APIRoute.Comments}/${offerId}`;
-  const validComment: string = 'a'.repeat(OFFER_REVIEW_MIN_COMMENT_LENGTH);
+  const validComment: string = 'a'.repeat(OFFER_REVIEW_COMMENT_LENGTH.Min);
   const review: OfferReview = makeOfferReview({ comment: validComment, rating: 5 });
   let context: ReviewContext;
 
@@ -47,10 +47,10 @@ describe('useOfferReviewForm', () => {
     });
 
     it.each([
-      [OFFER_REVIEW_MIN_COMMENT_LENGTH - 1, false],
-      [OFFER_REVIEW_MIN_COMMENT_LENGTH, true],
-      [OFFER_REVIEW_MAX_COMMENT_LENGTH, true],
-      [OFFER_REVIEW_MAX_COMMENT_LENGTH + 1, false],
+      [OFFER_REVIEW_COMMENT_LENGTH.Min - 1, false],
+      [OFFER_REVIEW_COMMENT_LENGTH.Min, true],
+      [OFFER_REVIEW_COMMENT_LENGTH.Max, true],
+      [OFFER_REVIEW_COMMENT_LENGTH.Max + 1, false],
     ])('should validate a trimmed comment of %s characters', (length, expected) => {
       changeRating(review.rating);
       changeComment(`  ${'a'.repeat(length)}  `);

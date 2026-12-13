@@ -3,7 +3,7 @@ import { useAppDispatch } from '@six-cities/hooks/use-app-dispatch';
 import { postReview } from '@six-cities/store/current-offer/api-actions';
 import type { AppDispatch } from '@six-cities/types/app-state';
 import type { OfferQuery } from '@six-cities/types/offer-query';
-import { OFFER_REVIEW_MAX_COMMENT_LENGTH, OFFER_REVIEW_MIN_COMMENT_LENGTH } from '../constants/offer-review-comment-length';
+import { OFFER_REVIEW_COMMENT_LENGTH } from '../constants/offer-review-comment-length';
 import { OFFER_REVIEW_FORM_INITIAL_DATA } from '../constants/offer-review-form-initial-data';
 import type { OfferReviewFormData } from '../types/offer-review-form-data';
 
@@ -25,8 +25,8 @@ export function useOfferReviewForm({ offerId, requestId }: OfferQuery): OfferRev
   const { rating, comment }: OfferReviewFormData = formData;
   const trimmedComment: string = comment.trim();
   const isCommentValid: boolean =
-    trimmedComment.length >= OFFER_REVIEW_MIN_COMMENT_LENGTH &&
-    trimmedComment.length <= OFFER_REVIEW_MAX_COMMENT_LENGTH;
+    trimmedComment.length >= OFFER_REVIEW_COMMENT_LENGTH.Min &&
+    trimmedComment.length <= OFFER_REVIEW_COMMENT_LENGTH.Max;
   const canSubmit = rating !== null && isCommentValid && !isSubmitting;
 
   const handleRatingChange = (event: ChangeEvent<HTMLInputElement>): void => {

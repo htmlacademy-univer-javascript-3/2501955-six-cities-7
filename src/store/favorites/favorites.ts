@@ -5,7 +5,7 @@ import type { FavoritesRequest } from '@six-cities/types/favorites-request';
 import { checkAuthorizationStatus, logout } from '../user/api-actions';
 import { changeFavoriteStatus, fetchFavorites } from './api-actions';
 
-const initialState: FavoritesRequest = {
+const INITIAL_STATE: FavoritesRequest = {
   offers: [],
   status: RequestStatus.Idle,
   requestId: null,
@@ -14,7 +14,7 @@ const initialState: FavoritesRequest = {
 
 export const favorites = createSlice({
   name: ActionNamespace.Favorites,
-  initialState,
+  initialState: INITIAL_STATE,
   reducers: {},
   extraReducers: (builder) => {
     builder
@@ -62,7 +62,7 @@ export const favorites = createSlice({
           delete state.changeRequestIds[offerId];
         }
       })
-      .addCase(checkAuthorizationStatus.rejected, (state, action) => action.meta.aborted ? state : initialState)
-      .addCase(logout.fulfilled, () => initialState);
+      .addCase(checkAuthorizationStatus.rejected, (state, action) => action.meta.aborted ? state : INITIAL_STATE)
+      .addCase(logout.fulfilled, () => INITIAL_STATE);
   },
 });
